@@ -26,7 +26,7 @@ Dự án xây dựng một hệ thống quản lý điểm danh sinh viên tự 
 
 ## 2. Chi Tiết Phạm Vi Theo 3 Nhánh Hạng Mục
 
-### Nhánh 1: Công Nghệ & AI
+### Nhánh 1: Công Nghệ, AI & Phần Cứng
 
 #### 1.1. Frontend: Web / App quản lý
 - **Phạm vi thực hiện:** Xây dựng giao diện Web quản lý cho 3 nhóm người dùng (Admin/Giáo vụ, Giảng viên, Sinh viên) và giao diện hiển thị tại Trạm điểm danh Kiosk.
@@ -49,10 +49,13 @@ Dự án xây dựng một hệ thống quản lý điểm danh sinh viên tự 
 - **Mở rộng (Should-have):** Kiểm tra người thật cơ bản (Liveness Detection / Anti-spoofing như nhận diện nháy mắt, chuyển động) để hạn chế gian lận bằng ảnh tĩnh.
 - **Đầu việc liên quan:** Xây dựng pipeline phát hiện – trích xuất – so khớp khuôn mặt, tinh chỉnh ngưỡng nhận dạng (Threshold) và đánh giá độ chính xác (FAR/FRR).
 
-#### 1.5. Phần cứng: Cảm biến vân tay & Camera
-- **Phạm vi thực hiện:** Kết nối thiết bị ngoại vi tại trạm Kiosk để thu nhận đồng thời dữ liệu khuôn mặt và vân tay.
-- **Thiết bị dự kiến:** Webcam HD/USB Camera và module cảm biến vân tay quang học/điện dung (ví dụ: AS608/R307 qua UART-USB hoặc máy quét vân tay USB có SDK).
-- **Đầu việc liên quan:** Viết driver/module giao tiếp đọc tín hiệu từ cảm biến vân tay, lưu/đối chiếu mẫu vân tay (Template) và đồng bộ thao tác với Camera.
+#### 1.5. Phần cứng & Thiết bị ngoại vi (Webcam, Máy quét vân tay)
+- **Phạm vi thực hiện:** Trang bị, kết nối và đồng bộ các thiết bị phần cứng tại trạm điểm danh (Kiosk) để thu nhận đồng thời hình ảnh khuôn mặt và mẫu vân tay của sinh viên.
+- **Thành phần phần cứng cụ thể:**
+  - **Webcam / Camera USB:** Webcam độ phân giải HD (720p/1080p) trở lên, tốc độ khung hình ổn định (30fps) để thu nhận luồng video trực tiếp phục vụ nhận dạng khuôn mặt.
+  - **Thiết bị quét vân tay:** Cảm biến vân tay quang học/điện dung (như module **AS608 / R307** kết nối qua USB-TTL / ESP32 / Arduino, hoặc máy quét vân tay USB thương mại như **ZKTeco / DigitalPersona** kèm SDK).
+  - **Thiết bị điều khiển trạm Kiosk (Edge Device):** Máy tính/Laptop hoặc bo mạch nhúng (như Raspberry Pi) đóng vai trò kết nối trực tiếp Webcam và đầu đọc vân tay, hiển thị giao diện điểm danh và gửi dữ liệu về Server qua LAN/Wi-Fi.
+- **Đầu việc liên quan:** Cài đặt driver/SDK cho cảm biến vân tay và Webcam, viết module đọc/trích xuất mẫu vân tay (Template), đồng bộ quy trình quét 2 lớp (Khuôn mặt + Vân tay) và xử lý lỗi phần cứng (mất kết nối, đọc vân tay thất bại).
 
 #### 1.6. Bảo mật: JWT & Mã hóa sinh trắc
 - **Phạm vi thực hiện:** Đảm bảo an toàn thông tin tài khoản và tính riêng tư của dữ liệu sinh trắc học.
