@@ -4,7 +4,7 @@
 
 - **Tên nhóm:** nhom03-66httt1
 - **Tên lớp học phần:** 66HTTT1
-- **Tên đề tài / dự án:** [Điền tên đề tài đồ án / dự án CNTT]
+- **Tên đề tài / dự án:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 
 ---
