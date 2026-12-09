@@ -1,98 +1,109 @@
-# 03 – WBS VÀ TỪ ĐIỂN WBS
-**Người thực hiện:** Ngọ Thị Thu Hà 
-**Nhóm thực hiện:** `nhom03-66httt1`  
-**Lớp học phần:** Quản Lý Dự Án Công Nghệ Thông Tin (`66HTTT1`)  
-**Tên đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay  
-**Tài liệu đối chiếu:** `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md`
+# 03 – CẤU TRÚC PHÂN RÃ CÔNG VIỆC (WBS) VÀ TỪ ĐIỂN WBS
+
+- **Người thực hiện:** Ngọ Thị Thu Hà (`2451160770` – Thành viên 3/QA)
+- **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
+- **Đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
+- **Giảng viên hướng dẫn:** Đỗ Oanh Cường
+- **Nhiệm vụ:** Nhiệm vụ 01 – Xác định phạm vi dự án từ đề tài NCKH (`01-pham-vi-du-an`)
+- **Tài liệu đối chiếu:** `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md`, `danhsachnhom.md`
 
 ---
 
 ## 1. Nguyên Tắc Phân Rã Và Phạm Vi WBS
 
 ### 1.1. Nguyên tắc phân rã
-* **Quy tắc 100% (100% Rule):** Tổng các gói công việc cấp cuối (`1.x.y`) tại mỗi nhánh bao trùm 100% phạm vi đã chốt trong `01_tong_quan_va_muc_tieu.md` và `02_tuyen_bo_pham_vi.md`; không tự ý thêm chức năng ngoài baseline và không đưa các hạng mục thuộc **Won't-have** (đồng bộ trực tiếp hệ thống tín chỉ nhà trường, nhận dạng đám đông qua CCTV hành lang, tự thiết kế mạch phần cứng) vào gói thực thi.
-* **Phân rã 3 cấp theo giai đoạn & đầu ra sản phẩm:** Cấu trúc phân cấp `1. Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay` $\rightarrow$ `1.x Giai đoạn` $\rightarrow$ `1.x.y Gói công việc` (tương ứng với các đầu việc `T1.1`–`T6.2` trong lộ trình dự án).
-* **Định danh gói công việc (`1.x.y`) rõ ràng, không trùng lặp:** Mỗi mã `1.x.y` đại diện cho một gói công việc độc lập có đầu ra kiểm chứng được và được thống nhất với thành viên làm RACI trước khi lập ma trận phân công trách nhiệm.
-* **Phân tách rõ phần tùy chọn / mở rộng:** Các hạng mục gắn nhãn **[Tùy chọn]** được chỉ rõ để đối chiếu linh hoạt với mức ưu tiên **Should-have**, **Could-have** hoặc phạm vi triển khai MVP/mở rộng theo `02_tuyen_bo_pham_vi.md`.
+* **Quy tắc 100% (100% Rule):** Tổng hợp toàn bộ các gói công việc cấp cuối (`1.x.y`) bao phủ 100% phạm vi **In-scope** đã chốt trong `01_tong_quan_va_muc_tieu.md` và `02_tuyen_bo_pham_vi.md`. Tuyệt đối không đưa các hạng mục thuộc **Won't-have / Out-of-scope** (đồng bộ trực tiếp hệ thống tín chỉ nhà trường, nhận dạng đám đông qua camera hành lang/CCTV, tự thiết kế chế tạo mạch phần cứng) vào cây WBS.
+* **Cấu trúc phân rã 3 cấp chuẩn hóa:**
+  * **Cấp 1 (`1`):** Tên dự án tổng thể (*Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay*).
+  * **Cấp 2 (`1.x`):** Các giai đoạn thực hiện dự án (tương ứng 6 giai đoạn từ `GĐ 1` đến `GĐ 6` trong `01_tong_quan_va_muc_tieu.md`).
+  * **Cấp 3 (`1.x.y`):** Các gói công việc cụ thể (Work Packages), ánh xạ trực tiếp với các đầu việc (`T1.1`–`T6.2`) và 3 nhánh kỹ thuật – chức năng trong `02_tuyen_bo_pham_vi.md`.
+* **Định danh duy nhất & có thể kiểm chứng:** Mỗi mã `1.x.y` là một gói công việc độc lập, có sản phẩm bàn giao (Deliverable) cụ thể, làm cơ sở trực tiếp để lập ma trận phân công trách nhiệm RACI tại `04_raci_va_kiem_soat_pham_vi.md`.
+* **Phân tách rõ mức độ ưu tiên MoSCoW:** Các gói công việc thuộc nhóm **Should-have** hoặc **Could-have** được gắn nhãn rõ ràng để kiểm soát phạm vi linh hoạt theo tiến độ thực tế.
 
-### 1.2. Phạm vi WBS
-Phạm vi WBS bao gồm toàn bộ các đầu việc thuộc 3 nhánh chính trong `02_tuyen_bo_pham_vi.md` và 6 giai đoạn trong `01_tong_quan_va_muc_tieu.md`:
-* **Công nghệ, AI & Phần cứng:** Frontend (Web quản lý cho Admin/Giáo vụ, Giảng viên, Sinh viên & giao diện Kiosk), Backend & RESTful API (kèm WebSocket/SSE cho Real-time), CSDL quan hệ (MySQL / PostgreSQL), AI nhận dạng khuôn mặt (OpenCV + InsightFace/FaceNet/`face_recognition` + Liveness Detection cơ bản), Phần cứng trạm Kiosk (Webcam HD 720p/1080p, cảm biến vân tay AS608/R307 hoặc ZKTeco/DigitalPersona, thiết bị điều khiển Edge qua USB/Serial/LAN/Wi-Fi), Bảo mật (JWT Access/Refresh Token, RBAC, mã hóa vector/mẫu sinh trắc, Bcrypt/Argon2).
-* **Hạ tầng & Triển khai:** Kiến trúc Client–Server + Edge (Kiosk), môi trường Local Dev (Python/Node.js, MySQL/PostgreSQL/Docker Compose, kết nối thiết bị USB/COM), triển khai VPS/Cloud, HTTPS (SSL/TLS) cho WebRTC/Camera và cấu hình CORS.
-* **Giao diện & Chức năng theo vai trò:**
-  * **Sinh viên:** Đăng nhập & tài khoản; Xem lịch học / lớp HP; Xem lịch sử & % chuyên cần; Gửi đơn xin nghỉ / phản hồi *(Could-have - Tùy chọn)*.
-  * **Giảng viên:** Mở / đóng phiên điểm danh; Theo dõi điểm danh Real-time *(Should-have - Tùy chọn)*; Điểm danh bù / ngoại lệ; Thống kê & xuất báo cáo (Excel/PDF).
-  * **Admin / Giáo vụ:** Quản lý SV, GV & phân quyền; Quản lý môn, lớp HP, lịch học (hỗ trợ Import Excel/CSV); Đăng ký mẫu mặt & vân tay (Enrollment); Quản lý thiết bị Kiosk.
-  * **Trạm điểm danh (Kiosk):** Quét khuôn mặt (Camera); Quét vân tay (Cảm biến); Hiển thị kết quả tức thì (Họ tên, MSSV, ảnh/thời gian, trạng thái).
+### 1.2. Phạm vi bao phủ của WBS
+Cây WBS bao quát đồng bộ **6 giai đoạn triển khai** (`01_tong_quan_va_muc_tieu.md`) và **3 nhánh hạng mục chi tiết** (`02_tuyen_bo_pham_vi.md`):
+* **Nhánh 1 – Công nghệ, AI & Phần cứng:** Frontend Web/Kiosk (React/Next.js hoặc Flutter Web); Backend & RESTful API (FastAPI/Flask/Node.js kèm WebSocket/SSE); CSDL quan hệ (MySQL / PostgreSQL); AI nhận dạng khuôn mặt (OpenCV + InsightFace/FaceNet/`face_recognition` + Liveness Detection cơ bản); Phần cứng Kiosk (Webcam HD 720p/1080p 30fps, cảm biến vân tay AS608/R307 hoặc ZKTeco/DigitalPersona, thiết bị Edge); Bảo mật (JWT Access/Refresh Token, RBAC, Bcrypt/Argon2, mã hóa vector/template sinh trắc).
+* **Nhánh 2 – Hạ tầng & Triển khai:** Kiến trúc lai Client–Server + Edge (Kiosk); Môi trường Local Dev (Python/Node.js SDK, MySQL/PostgreSQL/Docker Compose, kết nối USB/COM); Triển khai môi trường chạy thử/Demo (VPS/Cloud, Vercel/Netlify/Nginx, bắt buộc HTTPS SSL/TLS cho WebRTC Camera và cấu hình CORS).
+* **Nhánh 3 – Giao diện & Chức năng theo 4 vai trò:**
+  * **Sinh viên:** Đăng nhập & hồ sơ; Xem lịch học / lớp HP; Xem lịch sử & % chuyên cần; Gửi đơn xin nghỉ / phản hồi *(Could-have)*.
+  * **Giảng viên:** Mở / đóng phiên điểm danh; Theo dõi điểm danh Real-time *(Should-have)*; Điểm danh bù / ngoại lệ; Thống kê & xuất báo cáo Excel/PDF.
+  * **Admin / Giáo vụ:** Quản lý SV, GV & phân quyền RBAC; Quản lý môn, lớp HP, lịch học (Import Excel); Đăng ký mẫu mặt & vân tay (Enrollment); Quản lý thiết bị Kiosk.
+  * **Trạm điểm danh (Kiosk):** Quét khuôn mặt (Camera); Quét vân tay (Cảm biến); Hiển thị kết quả tức thì (Họ tên, MSSV, ảnh, thời gian, trạng thái).
 
 ---
 
 ## 2. Cây Phân Rã Công Việc (WBS 3 Cấp)
 
-* **1. Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay**
-  * **1.1. Khởi tạo dự án và xác lập phạm vi**
-    * 1.1.1. Lập hồ sơ khởi tạo, tuyên bố phạm vi, phân tích nghiệp vụ và chốt baseline (`T1.1`, `T1.2`)
-    * 1.1.2. Lập WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro (`T1.1`, `T1.3`, `T1.4`)
-    * 1.1.3. Thiết lập môi trường Local Dev (Python/Node.js, MySQL/PostgreSQL, Git) và chuẩn bị thiết bị phần cứng (Webcam, cảm biến vân tay, Edge)
-  * **1.2. Thiết kế kiến trúc, cơ sở dữ liệu và giao diện**
-    * 1.2.1. Thiết kế kiến trúc Client–Server + Edge (Kiosk) và đặc tả RESTful API, JWT/RBAC, chuẩn mã hóa sinh trắc (`T2.1`, `T2.4`)
-    * 1.2.2. Thiết kế CSDL quan hệ (MySQL / PostgreSQL) cho danh mục, phiên/nhật ký điểm danh và đặc trưng sinh trắc học (`T2.2`)
-    * 1.2.3. Thiết kế luồng & giao diện Web cho Sinh viên và Giảng viên (`T2.3`)
-    * 1.2.4. Thiết kế luồng & giao diện Admin / Giáo vụ và Trạm điểm danh Kiosk (`T2.3`)
-  * **1.3. Xây dựng Core AI, phần cứng và triển khai MVP**
-    * 1.3.1. Xây dựng Backend, xác thực JWT/RBAC, kết nối CSDL và API quản lý danh mục + Import Excel (`T4.1`, `T4.2`)
-    * 1.3.2. Phát triển module AI nhận dạng khuôn mặt, tích hợp Webcam/cảm biến vân tay và luồng Enrollment (`T3.1`, `T3.2`, `T3.3`, `T3.4`)
-    * 1.3.3. Xây dựng giao diện & chức năng Web cho Sinh viên (lịch học, chuyên cần) và Giảng viên (mở/đóng phiên, điểm danh bù, xuất báo cáo Excel/PDF) (`T4.3`, `T4.4`, `T4.6`)
-    * 1.3.4. Xây dựng giao diện Admin/Giáo vụ (tài khoản, lớp HP/lịch học, Enrollment, thiết bị Kiosk) và giao diện Kiosk xác thực kép (`T3.5`, `T4.3`, `T4.5`)
-    * 1.3.5. Tích hợp Liveness Detection cơ bản, theo dõi điểm danh Real-time và đo lường chất lượng AI (FAR/FRR) *[Tùy chọn - Should-have]* (`T3.6`, `T4.7`, `T5.3`)
-    * 1.3.6. Phát triển chức năng sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến *[Tùy chọn - Could-have]* (`T4.8`)
-  * **1.4. Kiểm thử, triển khai và bàn giao**
-    * 1.4.1. Xây dựng Test Plan/Test Case, kiểm thử chức năng/API/UI/nhận diện sinh trắc (ánh sáng, góc nghiêng, tay ướt/khô) và sửa lỗi (`T5.1`, `T5.2`, `T5.4`)
-    * 1.4.2. Kiểm thử tích hợp End-to-End và triển khai hệ thống lên môi trường chạy thử/VPS/Cloud (cấu hình HTTPS, CORS, kết nối Kiosk) (`T5.3`, `T6.1`)
-    * 1.4.3. Hoàn thiện hướng dẫn cài đặt/chạy Demo, báo cáo tổng kết (`docs/baocao_doan.pdf`), Slide bảo vệ, Video Demo và Pull Request nộp bài (`T6.1`, `T6.2`)
+```text
+1. Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
+├── 1.1. Giai đoạn 1: Khởi tạo dự án & Tài liệu QLDA
+│   ├── 1.1.1. Lập hồ sơ khởi tạo, phân tích bối cảnh, mục tiêu và tuyên bố phạm vi dự án (T1.1, T1.2)
+│   ├── 1.1.2. Xây dựng cây WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro (T1.1, T1.3, T1.4)
+│   └── 1.1.3. Thiết lập môi trường phát triển Local Dev và chuẩn bị thiết bị phần cứng Kiosk cơ bản
+├── 1.2. Giai đoạn 2: Thiết kế Hệ thống, CSDL & Giao diện
+│   ├── 1.2.1. Thiết kế kiến trúc Client–Server + Edge và đặc tả RESTful API, JWT/RBAC, chuẩn mã hóa sinh trắc (T2.1, T2.4)
+│   ├── 1.2.2. Thiết kế lược đồ CSDL quan hệ (ERD) và viết script khởi tạo MySQL / PostgreSQL (T2.2)
+│   └── 1.2.3. Thiết kế luồng thao tác và Wireframe/UI cho 4 phân hệ (Admin, Giảng viên, Sinh viên, Kiosk) (T2.3)
+├── 1.3. Giai đoạn 3: Phát triển Core AI & Tích hợp Phần cứng sinh trắc
+│   ├── 1.3.1. Xây dựng pipeline phát hiện khuôn mặt và trích xuất/so khớp vector đặc trưng AI (T3.1, T3.2)
+│   ├── 1.3.2. Tích hợp điều khiển Webcam HD và cảm biến vân tay (USB/Serial) trên thiết bị Edge (T3.3)
+│   ├── 1.3.3. Xây dựng luồng đăng ký mẫu sinh trắc (Enrollment) và xác thực kép tại Kiosk (T3.4, T3.5)
+│   └── 1.3.4. Tích hợp chống giả mạo Liveness Detection cơ bản (nháy mắt/chuyển động) [Should-have] (T3.6)
+├── 1.4. Giai đoạn 4: Phát triển Backend API & Frontend Web/Kiosk
+│   ├── 1.4.1. Xây dựng Backend lõi: xác thực JWT, phân quyền RBAC và API quản lý danh mục + Import Excel (T4.1, T4.2)
+│   ├── 1.4.2. Xây dựng API quản lý phiên điểm danh, xử lý ngoại lệ, thống kê và xuất báo cáo Excel/PDF (T4.3, T4.4)
+│   ├── 1.4.3. Phát triển giao diện Web cho Admin/Giáo vụ, Giảng viên và Sinh viên (T4.5, T4.6)
+│   ├── 1.4.4. Phát triển giao diện Trạm điểm danh Kiosk hiển thị kết quả tức thì và theo dõi Real-time [Should-have] (T4.7)
+│   └── 1.4.5. Phát triển chức năng Sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến [Could-have] (T4.8)
+├── 1.5. Giai đoạn 5: Kiểm thử & Đảm bảo chất lượng (QA)
+│   ├── 1.5.1. Lập Test Plan, thiết kế Test Case (UI, API, điều kiện ánh sáng, góc nghiêng, vân tay ướt/khô) (T5.1)
+│   ├── 1.5.2. Thực thi kiểm thử chức năng, tích hợp End-to-End và đo lường độ chính xác AI (FAR/FRR) [Should-have] (T5.2, T5.3)
+│   └── 1.5.3. Tổng hợp lỗi (Bug Log), khắc phục sự cố và kiểm thử hồi quy hoàn thiện hệ thống (T5.4)
+└── 1.6. Giai đoạn 6: Triển khai & Tổng kết bàn giao
+    ├── 1.6.1. Triển khai hệ thống lên môi trường chạy thử/VPS/Cloud (cấu hình HTTPS, CORS, kết nối Kiosk) (T6.1)
+    └── 1.6.2. Hoàn thiện hướng dẫn cài đặt/Demo, báo cáo tổng kết, Slide bảo vệ, Video Demo và Pull Request nộp bài (T6.1, T6.2)
+```
 
 ---
 
 ## 3. Từ Điển WBS (WBS Dictionary)
 
-| Mã | Tên gói công việc | Mô tả chi tiết | Đầu ra dự kiến (Deliverable) |
-| :--- | :--- | :--- | :--- |
-| **1.1.1** | Lập hồ sơ khởi tạo, tuyên bố phạm vi, phân tích nghiệp vụ và chốt baseline | Xây dựng tôn chỉ dự án, phân tích thực trạng/mục tiêu, xác định phạm vi In-scope/Out-of-scope, phân loại MoSCoW và đặc tả yêu cầu nghiệp vụ ban đầu (`T1.1`, `T1.2`). | `project_charter.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md` |
-| **1.1.2** | Lập WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro | Phân rã WBS 3 cấp và từ điển WBS, lập kế hoạch tiến độ các giai đoạn (`T1.1`–`T6.2`), phân công RACI, ước lượng chi phí và quản lý rủi ro (`T1.1`, `T1.3`, `T1.4`). | `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, tài liệu kế hoạch/chi phí/rủi ro tại `docs/02_ke_hoach/`, `docs/03_giam_sat_rui_ro/` |
-| **1.1.3** | Thiết lập môi trường Local Dev và chuẩn bị thiết bị phần cứng | Thiết lập môi trường lập trình cục bộ (Python/Node.js, MySQL/PostgreSQL, Git), kiểm tra kết nối Webcam HD, module cảm biến vân tay (AS608/R307 hoặc ZKTeco/DigitalPersona) và thiết bị Edge. | Môi trường Local Dev hoạt động & danh sách/biên bản kiểm tra kết nối phần cứng cơ bản |
-| **1.2.1** | Thiết kế kiến trúc Client–Server + Edge và đặc tả RESTful API, JWT/RBAC, chuẩn mã hóa sinh trắc | Thiết kế luồng giao tiếp giữa trạm Kiosk (Edge) và Server trung tâm, đặc tả các nhóm RESTful API, cơ chế cấp/xác thực JWT, phân quyền RBAC và quy chuẩn mã hóa vector khuôn mặt/mẫu vân tay (`T2.1`, `T2.4`). | Tài liệu kiến trúc hệ thống, đặc tả RESTful API & chuẩn bảo mật/mã hóa |
-| **1.2.2** | Thiết kế CSDL quan hệ (MySQL / PostgreSQL) | Thiết kế lược đồ thực thể – quan hệ cho các bảng `Users`, `Students`, `Lecturers`, `Courses`, `Classes`, `Schedules`, `AttendanceSessions`, `AttendanceRecords`, `KioskDevices`, `Biometrics` và viết script SQL (`T2.2`). | Sơ đồ ERD, mô tả cấu trúc bảng & script khởi tạo CSDL tại `src/database/` |
-| **1.2.3** | Thiết kế luồng & giao diện Web cho Sinh viên và Giảng viên | Thiết kế wireframe/UI và luồng thao tác cho phân hệ Sinh viên (đăng nhập, xem lịch học/lớp HP, xem lịch sử & % chuyên cần, đơn xin nghỉ/phản hồi) và Giảng viên (mở/đóng phiên, theo dõi điểm danh, điểm danh bù/ngoại lệ, thống kê & xuất báo cáo) (`T2.3`). | Bộ Wireframe/UI & mô tả luồng giao diện Sinh viên – Giảng viên |
-| **1.2.4** | Thiết kế luồng & giao diện Admin / Giáo vụ và Trạm điểm danh Kiosk | Thiết kế wireframe/UI và luồng thao tác cho Admin/Giáo vụ (quản lý SV/GV & phân quyền, môn/lớp HP/lịch học/Import Excel, đăng ký mẫu mặt & vân tay, thiết bị Kiosk) và giao diện Kiosk (quét mặt, quét vân tay, hiển thị kết quả tức thì) (`T2.3`). | Bộ Wireframe/UI & mô tả luồng giao diện Admin/Giáo vụ – Kiosk |
-| **1.3.1** | Xây dựng Backend, xác thực JWT/RBAC, kết nối CSDL và API quản lý danh mục + Import Excel | Cài đặt dịch vụ Backend, middleware xác thực JWT và phân quyền RBAC, kết nối MySQL/PostgreSQL, xây dựng API quản lý tài khoản/môn học/lớp HP/lịch học/Kiosk và Import Excel/CSV (`T4.1`, `T4.2`). | Mã nguồn Backend API quản lý & CSDL tại `src/backend/`, `src/database/` |
-| **1.3.2** | Phát triển module AI nhận dạng khuôn mặt, tích hợp Webcam/cảm biến vân tay và luồng Enrollment | Xây dựng pipeline phát hiện khuôn mặt, trích xuất vector đặc trưng (OpenCV + InsightFace/FaceNet/`face_recognition`), điều khiển Webcam và cảm biến vân tay (USB/Serial), xây dựng API đăng ký & đối chiếu sinh trắc học (`T3.1`, `T3.2`, `T3.3`, `T3.4`). | Mã nguồn module AI nhận dạng khuôn mặt, điều khiển phần cứng & luồng Enrollment tại `src/backend/` |
-| **1.3.3** | Xây dựng giao diện & chức năng Web cho Sinh viên và Giảng viên | Phát triển giao diện Web cho Sinh viên (đăng nhập, lịch học/lớp HP, lịch sử & % chuyên cần) và Giảng viên (mở/đóng phiên điểm danh, điểm danh bù/ngoại lệ, thống kê & xuất báo cáo Excel/PDF) (`T4.3`, `T4.4`, `T4.6`). | Mã nguồn giao diện & chức năng Sinh viên, Giảng viên tại `src/frontend/` |
-| **1.3.4** | Xây dựng giao diện Admin/Giáo vụ và giao diện Kiosk xác thực kép | Phát triển giao diện quản trị của Admin/Giáo vụ (tài khoản, danh mục/Import Excel, đăng ký mẫu mặt & vân tay, thiết bị Kiosk) và giao diện Kiosk quét khuôn mặt + vân tay hiển thị kết quả tức thì (`T3.5`, `T4.3`, `T4.5`). | Mã nguồn giao diện Admin/Giáo vụ & Kiosk tại `src/frontend/` |
-| **1.3.5** | Tích hợp Liveness Detection cơ bản, theo dõi điểm danh Real-time và đo lường chất lượng AI *[Tùy chọn - Should-have]* | Bổ sung kiểm tra người thật cơ bản (nháy mắt/chuyển động), cập nhật bảng điểm danh trực tiếp (WebSocket/SSE) cho Giảng viên và đo đạc tỷ lệ FAR/FRR, tốc độ phản hồi (`T3.6`, `T4.7`, `T5.3`). | Mã nguồn Liveness Detection, Real-time trên `src/` & bảng số liệu đo lường AI |
-| **1.3.6** | Phát triển chức năng sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến *[Tùy chọn - Could-have]* | Xây dựng luồng cho phép sinh viên gửi đơn xin nghỉ phép hoặc phản hồi khiếu nại điểm danh và hỗ trợ giảng viên/quản trị xem/xử lý (`T4.8`). | Chức năng gửi đơn xin nghỉ / phản hồi trên `src/frontend/` & `src/backend/` |
-| **1.4.1** | Xây dựng Test Plan/Test Case, kiểm thử chức năng/API/UI/nhận diện sinh trắc và sửa lỗi | Lập kế hoạch và kịch bản kiểm thử (UI, API, điều kiện ánh sáng, góc nghiêng, vân tay ướt/khô), thực thi test và xử lý lỗi phát sinh trên mã nguồn (`T5.1`, `T5.2`, `T5.4`). | Test Plan, Test Case, Test Report & bản cập nhật sửa lỗi trên `src/` |
-| **1.4.2** | Kiểm thử tích hợp End-to-End và triển khai hệ thống lên môi trường chạy thử/VPS/Cloud | Kiểm thử luồng khép kín từ nhập liệu $\rightarrow$ Enrollment $\rightarrow$ điểm danh Kiosk $\rightarrow$ báo cáo; cấu hình triển khai môi trường chạy thử/VPS/Cloud (HTTPS, CORS) và kết nối Kiosk (`T5.3`, `T6.1`). | Biên bản kiểm thử E2E & hệ thống chạy trên môi trường triển khai (HTTPS, CORS) |
-| **1.4.3** | Hoàn thiện hướng dẫn cài đặt/chạy Demo, báo cáo tổng kết, Slide bảo vệ, Video Demo và Pull Request nộp bài | Cập nhật hướng dẫn cài đặt & chạy Demo trong `danhsachnhom.md`, hoàn thiện `docs/baocao_doan.pdf`, Slide bảo vệ, Video Demo và tạo Pull Request từ nhánh `nhom03-66httt1` về `main` (`T6.1`, `T6.2`). | `danhsachnhom.md` cập nhật, `docs/baocao_doan.pdf`, Slide bảo vệ, Video Demo & PR hoàn chỉnh |
+| Mã WBS | Tên gói công việc | Mô tả chi tiết phạm vi công việc | Đầu ra dự kiến (Deliverable) |
+| :---: | :--- | :--- | :--- |
+| **1.1.1** | Lập hồ sơ khởi tạo, phân tích bối cảnh, mục tiêu và tuyên bố phạm vi dự án | Xây dựng tôn chỉ dự án (`project_charter.md`), xác định mục tiêu (`OBJ-01`–`OBJ-05`), phân định In-scope/Out-of-scope, phân loại ưu tiên MoSCoW và danh sách đầu việc (`T1.1`, `T1.2`). | `project_charter.md`, `pham_vi_va_dau_viec.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md` |
+| **1.1.2** | Xây dựng cây WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro | Phân rã WBS 3 cấp và từ điển WBS, lập ma trận RACI và quy trình kiểm soát thay đổi phạm vi, lập kế hoạch tiến độ (Gantt), dự trù chi phí và quản lý rủi ro (`T1.1`, `T1.3`, `T1.4`). | `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, tài liệu tại `docs/02_ke_hoach/`, `docs/03_giam_sat_rui_ro/` |
+| **1.1.3** | Thiết lập môi trường phát triển Local Dev và chuẩn bị thiết bị phần cứng Kiosk cơ bản | Cài đặt đồng bộ SDK (Python/Node.js), MySQL/PostgreSQL (hoặc Docker Compose), Git trên nhánh `nhom03-66httt1`; kiểm tra kết nối Webcam HD và module cảm biến vân tay (AS608/R307 hoặc ZKTeco/DigitalPersona). | Môi trường Local Dev hoạt động đồng bộ & biên bản kiểm tra thiết bị phần cứng |
+| **1.2.1** | Thiết kế kiến trúc Client–Server + Edge và đặc tả RESTful API, JWT/RBAC, chuẩn mã hóa sinh trắc | Thiết kế luồng giao tiếp giữa trạm Kiosk (Edge) và Server trung tâm; đặc tả nhóm API (Auth, Danh mục, Enrollment, Điểm danh, Báo cáo); quy định cơ chế JWT (Access/Refresh Token), phân quyền RBAC và mã hóa vector/mẫu sinh trắc (`T2.1`, `T2.4`). | Tài liệu kiến trúc hệ thống, đặc tả RESTful API & quy chuẩn bảo mật trong `docs/` |
+| **1.2.2** | Thiết kế lược đồ CSDL quan hệ (ERD) và viết script khởi tạo MySQL / PostgreSQL | Thiết kế ERD và cấu trúc bảng (`Users`, `Students`, `Lecturers`, `Courses`, `Classes`, `Schedules`, `AttendanceSessions`, `AttendanceRecords`, `KioskDevices`, `Biometrics`), thiết lập chỉ mục và viết script SQL (`T2.2`). | Sơ đồ ERD & script khởi tạo CSDL tại `src/database/` |
+| **1.2.3** | Thiết kế luồng thao tác và Wireframe/UI cho 4 phân hệ (Admin, Giảng viên, Sinh viên, Kiosk) | Thiết kế sơ đồ luồng người dùng (User Flow) và giao diện mẫu (Wireframe/Mockup) cho Admin/Giáo vụ, Giảng viên, Sinh viên và màn hình Trạm điểm danh Kiosk (`T2.3`). | Bộ Wireframe/UI & đặc tả luồng giao diện trong `docs/` |
+| **1.3.1** | Xây dựng pipeline phát hiện khuôn mặt và trích xuất/so khớp vector đặc trưng AI | Cài đặt thuật toán phát hiện khuôn mặt, chuẩn hóa ảnh, trích xuất vector đặc trưng (OpenCV + InsightFace/FaceNet/`face_recognition`) và thiết lập ngưỡng so khớp (Threshold) (`T3.1`, `T3.2`). | Mã nguồn dịch vụ AI nhận dạng khuôn mặt tại `src/backend/` |
+| **1.3.2** | Tích hợp điều khiển Webcam HD và cảm biến vân tay (USB/Serial) trên thiết bị Edge | Viết module giao tiếp phần cứng thu nhận luồng video Webcam (720p/1080p) và đọc/trích xuất mẫu vân tay (Template) qua cổng USB/COM, kèm cơ chế xử lý lỗi mất kết nối (`T3.3`). | Mã nguồn driver/module giao tiếp Webcam & cảm biến vân tay tại `src/backend/` |
+| **1.3.3** | Xây dựng luồng đăng ký mẫu sinh trắc (Enrollment) và xác thực kép tại Kiosk | Xây dựng API và quy trình thu thập đa góc khuôn mặt + mẫu vân tay gắn với MSSV (mã hóa lưu vào `Biometrics`), và luồng quét xác thực 2 lớp (Mặt + Vân tay) tại Kiosk (`T3.4`, `T3.5`). | API & dịch vụ Enrollment + xác thực kép sinh trắc học tại `src/backend/` |
+| **1.3.4** | Tích hợp chống giả mạo Liveness Detection cơ bản *(Should-have)* | Bổ sung kiểm tra người thật cơ bản (nhận diện nháy mắt hoặc chuyển động đầu) nhằm hạn chế gian lận bằng ảnh tĩnh hoặc video phát lại (`T3.6`). | Module kiểm tra Liveness Detection tích hợp tại `src/backend/` |
+| **1.4.1** | Xây dựng Backend lõi: xác thực JWT, phân quyền RBAC và API quản lý danh mục + Import Excel | Phát triển server Backend (FastAPI/Flask/Node.js), mã hóa mật khẩu Bcrypt/Argon2, middleware JWT & RBAC; xây dựng CRUD Sinh viên, Giảng viên, Môn học, Lớp học phần, Lịch học, Thiết bị Kiosk và chức năng Import Excel (`T4.1`, `T4.2`). | Mã nguồn Backend lõi & quản lý danh mục tại `src/backend/` |
+| **1.4.2** | Xây dựng API quản lý phiên điểm danh, xử lý ngoại lệ, thống kê và xuất báo cáo Excel/PDF | Xây dựng API mở/đóng phiên theo ca học, ghi nhận trạng thái (*Có mặt / Đi muộn / Vắng*), điểm danh bù/ngoại lệ, tính % chuyên cần và xuất tệp báo cáo Excel/PDF (`T4.3`, `T4.4`). | Mã nguồn API điểm danh & xuất báo cáo tại `src/backend/` |
+| **1.4.3** | Phát triển giao diện Web cho Admin/Giáo vụ, Giảng viên và Sinh viên | Xây dựng giao diện Web (React/Next.js hoặc Flutter Web) đáp ứng đầy đủ các chức năng quản trị, Enrollment, quản lý phiên điểm danh, điểm danh bù, tra cứu lịch học và chuyên cần (`T4.5`, `T4.6`). | Mã nguồn Web Portal (Admin, Giảng viên, Sinh viên) tại `src/frontend/` |
+| **1.4.4** | Phát triển giao diện Trạm điểm danh Kiosk hiển thị kết quả tức thì và theo dõi Real-time *(Should-have)* | Xây dựng giao diện Kiosk hiển thị Live Camera + hướng dẫn đặt vân tay, thông báo kết quả tức thì (Họ tên, MSSV, ảnh, thời gian, trạng thái) và đẩy cập nhật Real-time (WebSocket/SSE) sang bảng theo dõi của Giảng viên (`T4.7`). | Mã nguồn giao diện Kiosk & kênh cập nhật Real-time tại `src/frontend/` và `src/backend/` |
+| **1.4.5** | Phát triển chức năng Sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến *(Could-have)* | Xây dựng biểu mẫu cho phép sinh viên gửi đơn xin nghỉ phép trước buổi học hoặc khiếu nại sai sót điểm danh, kèm màn hình duyệt cho Giảng viên (`T4.8`). | Chức năng đơn xin nghỉ / phản hồi tại `src/frontend/` và `src/backend/` |
+| **1.5.1** | Lập Test Plan, thiết kế Test Case (UI, API, điều kiện ánh sáng, góc nghiêng, vân tay ướt/khô) | Xây dựng kế hoạch kiểm thử và bộ kịch bản kiểm thử bao phủ chức năng Web, bảo mật API/RBAC và các kịch bản biên phần cứng/AI (ánh sáng yếu, góc nghiêng mặt, tay ướt/trầy xước) (`T5.1`). | Tài liệu Test Plan & Test Case trong `docs/03_giam_sat_rui_ro/` |
+| **1.5.2** | Thực thi kiểm thử chức năng, tích hợp End-to-End và đo lường độ chính xác AI (FAR/FRR) *(Should-have)* | Chạy kiểm thử toàn bộ luồng khép kín (Import dữ liệu -> Enrollment -> Điểm danh Kiosk -> Xuất báo cáo) và đo lường chỉ số FAR/FRR, tốc độ phản hồi trên tập mẫu thử (`T5.2`, `T5.3`). | Báo cáo kết quả kiểm thử (Test Report) & bảng số liệu đo lường FAR/FRR |
+| **1.5.3** | Tổng hợp lỗi (Bug Log), khắc phục sự cố và kiểm thử hồi quy hoàn thiện hệ thống | Ghi nhận, phân loại mức độ nghiêm trọng của lỗi phát sinh, tiến hành sửa lỗi trên mã nguồn và chạy kiểm thử hồi quy đảm bảo hệ thống ổn định (`T5.4`). | Bug Log đã đóng & mã nguồn hoàn thiện ổn định tại `src/` |
+| **1.6.1** | Triển khai hệ thống lên môi trường chạy thử/VPS/Cloud (cấu hình HTTPS, CORS, kết nối Kiosk) | Triển khai Frontend (Vercel/Netlify/Nginx) và Backend + CSDL (VPS/Cloud), cấu hình chứng chỉ **HTTPS (SSL/TLS)** để cấp quyền WebRTC Camera tại Kiosk và thiết lập **CORS** (`T6.1`). | Hệ thống vận hành trực tuyến phục vụ Demo (kèm cấu hình HTTPS/CORS) |
+| **1.6.2** | Hoàn thiện hướng dẫn cài đặt/Demo, báo cáo tổng kết, Slide bảo vệ, Video Demo và Pull Request nộp bài | Cập nhật hướng dẫn cài đặt & kịch bản chạy Demo vào `danhsachnhom.md` (Mục 4), hoàn thiện báo cáo `docs/baocao_doan.pdf`, Slide bảo vệ, quay Video Demo và tạo Pull Request từ `nhom03-66httt1` về `main` (`T6.1`, `T6.2`). | `danhsachnhom.md` cập nhật, `docs/baocao_doan.pdf`, Slide, Video Demo & PR hoàn chỉnh |
 
 ---
 
-## 4. Đối Chiếu Deliverable Và Mã MoSCoW Liên Quan
+## 4. Bảng Đối Chiếu Truy Xuất Phạm Vi & Độ Ưu Tiên (Traceability Matrix)
 
-| Mã WBS | Đầu ra chính (Deliverable) | Nhóm phạm vi liên quan (`02_tuyen_bo_pham_vi.md`) | Mã MoSCoW (`02_tuyen_bo_pham_vi.md`) | Trạng thái bắt buộc / Tùy chọn |
-| :---: | :--- | :--- | :---: | :--- |
-| **1.1.1** | `project_charter.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md` | Khởi tạo dự án & Quản lý phạm vi (`In-scope` / `Out-of-scope`) | **Must-have (M)** | Bắt buộc |
-| **1.1.2** | `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, tài liệu kế hoạch/chi phí/rủi ro | Quản lý phạm vi, tiến độ, nguồn lực & rủi ro | **Must-have (M)** | Bắt buộc |
-| **1.1.3** | Môi trường Local Dev & biên bản kết nối phần cứng cơ bản | Nhánh 2 (Local Dev) & Nhánh 1 (Phần cứng: Webcam, Vân tay, Edge) | **Must-have (M)** | Bắt buộc |
-| **1.2.1** | Tài liệu kiến trúc Client–Server + Edge, đặc tả RESTful API, JWT/RBAC & mã hóa sinh trắc | Nhánh 1 (API, Bảo mật) & Nhánh 2 (Client–Server + Edge) | **Must-have (M)** | Bắt buộc |
-| **1.2.2** | Sơ đồ ERD & script CSDL tại `src/database/` | Nhánh 1 (CSDL: MySQL / PostgreSQL) | **Must-have (M)** | Bắt buộc |
-| **1.2.3** | Wireframe/UI & luồng giao diện Sinh viên – Giảng viên | Nhánh 1 (Frontend) & Nhánh 3 (Sinh viên, Giảng viên) | **Must-have (M)** *(kèm phần Should/Could theo đặc tả)* | Bắt buộc |
-| **1.2.4** | Wireframe/UI & luồng giao diện Admin/Giáo vụ – Kiosk | Nhánh 1 (Frontend, Phần cứng) & Nhánh 3 (Admin/Giáo vụ, Trạm Kiosk) | **Must-have (M)** *(kèm phần Should-have)* | Bắt buộc |
-| **1.3.1** | Backend API, JWT/RBAC, CSDL & chức năng quản lý danh mục / Import Excel | Nhánh 1 (Backend & RESTful API, CSDL, Bảo mật) & Nhánh 3 (Admin/Giáo vụ) | **Must-have (M)** | Bắt buộc |
-| **1.3.2** | Module AI nhận dạng khuôn mặt, điều khiển Webcam/Vân tay & luồng Enrollment | Nhánh 1 (AI, Phần cứng, Bảo mật) & Nhánh 3 (Admin/Giáo vụ, Kiosk) | **Must-have (M)** | Bắt buộc |
-| **1.3.3** | Giao diện & chức năng Web cho Sinh viên và Giảng viên (phiên, điểm danh bù, báo cáo Excel/PDF) | Nhánh 1 (Frontend) & Nhánh 3 (Sinh viên, Giảng viên) | **Must-have (M)** | Bắt buộc |
-| **1.3.4** | Giao diện Admin/Giáo vụ & Kiosk xác thực kép (mặt + vân tay, hiển thị kết quả tức thì) | Nhánh 1 (Frontend, Phần cứng) & Nhánh 3 (Admin/Giáo vụ, Trạm điểm danh) | **Must-have (M)** | Bắt buộc |
-| **1.3.5** | Liveness Detection cơ bản, theo dõi điểm danh Real-time & đo lường FAR/FRR | Nhánh 1 (AI, API/WebSocket) & Nhánh 3 (Giảng viên, Kiosk) | **Should-have (S)** | **Tùy chọn** *(Nên có)* |
-| **1.3.6** | Chức năng sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến | Nhánh 3 (Sinh viên, Giảng viên) | **Could-have (C)** | **Tùy chọn** *(Nếu còn thời gian)* |
-| **1.4.1** | Test Plan, Test Case, Test Report & sửa lỗi trên `src/` | Toàn bộ phạm vi (Chức năng, API/UI, AI/Phần cứng) | **Must-have (M)** | Bắt buộc |
-| **1.4.2** | Biên bản kiểm thử E2E & triển khai môi trường chạy thử/VPS/Cloud (HTTPS, CORS) | Nhánh 2 (Client–Server + Edge, Deploy: VPS/Cloud, HTTPS, CORS) | **Must-have / Should-have** *(theo cấu hình triển khai)* | Bắt buộc *(theo lộ trình GĐ 5–6)* |
-| **1.4.3** | `danhsachnhom.md` cập nhật, `docs/baocao_doan.pdf`, Slide bảo vệ, Video Demo & PR | Toàn bộ phạm vi & quy chuẩn nộp bài nhánh `nhom03-66httt1` | **Must-have (M)** | Bắt buộc |
+| Mã WBS | Giai đoạn / Gói công việc | Nhánh phạm vi (`02_tuyen_bo_pham_vi.md`) | Mục tiêu liên quan (`01_tong_quan_va_muc_tieu.md`) | Mã MoSCoW |
+| :---: | :--- | :--- | :---: | :---: |
+| **1.1.1 – 1.1.3** | GĐ 1: Khởi tạo, lập kế hoạch & chuẩn bị Local Dev/Phần cứng | Nhánh 1 (Phần cứng), Nhánh 2 (Local Dev) | `OBJ-05` | **Must-have (M)** |
+| **1.2.1 – 1.2.3** | GĐ 2: Thiết kế kiến trúc, CSDL (ERD/SQL) & Wireframe/UI | Nhánh 1 (API, CSDL, Bảo mật), Nhánh 2 (Client–Server + Edge), Nhánh 3 (4 vai trò) | `OBJ-01`, `OBJ-04` | **Must-have (M)** |
+| **1.3.1 – 1.3.3** | GĐ 3: Core AI khuôn mặt, tích hợp Webcam/Vân tay & Enrollment/Kiosk | Nhánh 1 (AI, Phần cứng, Bảo mật), Nhánh 3 (Admin, Kiosk) | `OBJ-01`, `OBJ-02` | **Must-have (M)** |
+| **1.3.4** | GĐ 3: Chống giả mạo Liveness Detection cơ bản | Nhánh 1 (AI: Nhận dạng khuôn mặt) | `OBJ-03` | **Should-have (S)** |
+| **1.4.1 – 1.4.3** | GĐ 4: Backend JWT/RBAC, API điểm danh/báo cáo & Web Portal | Nhánh 1 (Frontend, Backend, Bảo mật), Nhánh 3 (Admin, GV, SV) | `OBJ-04` | **Must-have (M)** |
+| **1.4.4** | GĐ 4: Giao diện Kiosk tức thì (M) & Theo dõi điểm danh Real-time (S) | Nhánh 1 (Frontend, WebSocket/SSE), Nhánh 3 (Giảng viên, Kiosk) | `OBJ-02`, `OBJ-04` | **Must-have (M)** / **Should-have (S)** |
+| **1.4.5** | GĐ 4: Sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến | Nhánh 3 (Sinh viên, Giảng viên) | `OBJ-04` | **Could-have (C)** |
+| **1.5.1 – 1.5.3** | GĐ 5: Kiểm thử chức năng, E2E, sửa lỗi (M) & đo lường FAR/FRR (S) | Toàn bộ 3 nhánh phạm vi | `OBJ-03`, `OBJ-05` | **Must-have (M)** / **Should-have (S)** |
+| **1.6.1 – 1.6.2** | GĐ 6: Triển khai (VPS/Cloud, HTTPS, CORS) & Bàn giao đồ án | Nhánh 2 (Deploy: VPS/Cloud, HTTPS, CORS) & Quy chuẩn bàn giao | `OBJ-05` | **Must-have (M)** |
+```[cite: 2, 4, 5]
