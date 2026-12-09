@@ -1,27 +1,90 @@
 # 4. Checklist Kiểm Tra Ước Lượng Nguồn Lực (C01–C15)
 
-- **Nhóm thực hiện:** `nhom03-66httt1`
+- **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
 - **Đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Nhiệm vụ:** Nhiệm vụ 03 – Ước lượng nguồn lực (`03-uoc-luong-nguon-luc`)
+- **Người thực hiện kiểm tra (Self-Audit):** Lê Thành Hiển (`2451160774`)
+- **Ngày đối chiếu:** `2026-12-09`
+- **Tài liệu đối chiếu:**
+  - Bộ hồ sơ Nhiệm vụ 03: [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md), [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md), [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md), [05_du_toan_chi_phi_va_ha_tang.md](./05_du_toan_chi_phi_va_ha_tang.md)
+  - Bộ hồ sơ Nhiệm vụ 01 & 02: [02_tuyen_bo_pham_vi.md](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md), [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md), [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md), [H2_anh_xa_pham_vi_github_projects.md](../../../docs/02_ke_hoach/H2_anh_xa_pham_vi_github_projects.md)
+  - Giám sát rủi ro & nhân sự: [01_so_dang_ky_rui_ro.md](../../../docs/03_giam_sat_rui_ro/01_so_dang_ky_rui_ro.md), [03_bao_cao_giam_sat_tien_do.md](../../../docs/03_giam_sat_rui_ro/03_bao_cao_giam_sat_tien_do.md), [danhsachnhom.md](../../../danhsachnhom.md)
 
 ---
 
-## Bảng Tự Kiểm Tra 15 Tiêu Chí Checklist (C01–C15) Kèm Minh Chứng Đối Chiếu
+## 1. Bảng Tự Kiểm Tra 15 Tiêu Chí Checklist (C01–C15) Kèm Minh Chứng Đối Chiếu
 
-| Mã | Tiêu chí kiểm tra | Trạng thái | Minh chứng đối chiếu | Ghi chú |
+> **Kết quả tổng hợp tại thời điểm `2026-12-09`:** **01/15 Đạt (`[x]`)** — **14/15 Chưa đạt (`[ ]`)** *(Do các tệp số liệu `01`, `02`, `03`, `05` mới khởi tạo khung đề mục, chưa điền dữ liệu định lượng chi tiết).*
+
+### Nhóm A — Kiểm tra phạm vi và độ bao phủ ước lượng
+
+| Mã | Tiêu chí kiểm tra | Trạng thái | Minh chứng đối chiếu | Nhận xét & Phương án khắc phục |
 | :---: | :--- | :---: | :--- | :--- |
-| **C01** | *(Chưa có nội dung)* | ☐ | | |
-| **C02** | *(Chưa có nội dung)* | ☐ | | |
-| **C03** | *(Chưa có nội dung)* | ☐ | | |
-| **C04** | *(Chưa có nội dung)* | ☐ | | |
-| **C05** | *(Chưa có nội dung)* | ☐ | | |
-| **C06** | *(Chưa có nội dung)* | ☐ | | |
-| **C07** | *(Chưa có nội dung)* | ☐ | | |
-| **C08** | *(Chưa có nội dung)* | ☐ | | |
-| **C09** | *(Chưa có nội dung)* | ☐ | | |
-| **C10** | *(Chưa có nội dung)* | ☐ | | |
-| **C11** | *(Chưa có nội dung)* | ☐ | | |
-| **C12** | *(Chưa có nội dung)* | ☐ | | |
-| **C13** | *(Chưa có nội dung)* | ☐ | | |
-| **C14** | *(Chưa có nội dung)* | ☐ | | |
-| **C15** | *(Chưa có nội dung)* | ☐ | | |
+| **C01** | 100% gói công việc WBS Cấp 3 (In-Scope) và GitHub Issues tương ứng đều có dòng ước lượng nguồn lực (không bỏ sót gói nào). | ☐ Chưa đạt | - Đầu vào WBS Cấp 3 đã chốt đủ **16 gói** (`1.1.1`–`1.4.3`) trong `03_wbs_phan_ra_cong_viec.md` (Mục 2–3) và ánh xạ 1-1 sang **16 GitHub Issues** (`#1`–`#16`) trong `H2_anh_xa_pham_vi_github_projects.md` (Mục 3).<br>- Tuy nhiên, `02_bang_uoc_luong_pert_wbs.md` (Mục 2) hiện vẫn là khung trống *(Chưa có nội dung)*. | **Nhận xét:** Tài liệu đầu vào (WBS & Issues) đã đủ, nhưng bảng ước lượng chưa có dòng dữ liệu nào.<br>**Khắc phục:** Điền đủ 16 dòng `1.1.1`–`1.4.3` gắn kèm mã Issue `#1`–`#16` vào Mục 2 của `02_bang_uoc_luong_pert_wbs.md`. |
+| **C02** | Đã tính đủ các **công việc ẩn thường bị bỏ quên**: họp nhóm định kỳ, thu thập/làm sạch dữ liệu, tích hợp hệ thống, kiểm thử, sửa lỗi (bug fixing), viết báo cáo NCKH và chuẩn bị slide bảo vệ. | ☐ Chưa đạt | - Tích hợp, kiểm thử, sửa lỗi, báo cáo và slide đã nằm trong gói `1.4.1`–`1.4.3` của `03_wbs_phan_ra_cong_viec.md`; rủi ro dữ liệu mẫu thử (10–15 tình nguyện viên) đã nêu tại `R-11` trong `01_so_dang_ky_rui_ro.md`.<br>- Chưa có dòng giờ công tách riêng cho **họp nhóm định kỳ** và **thu thập/chuẩn hóa dữ liệu mẫu khuôn mặt & vân tay** trong `02_bang_uoc_luong_pert_wbs.md`. | **Nhận xét:** Mới có khung công việc kỹ thuật/bàn giao ở WBS, chưa lượng hóa giờ công cho các công việc ẩn.<br>**Khắc phục:** Bổ sung rõ phần giờ công cho họp nhóm hàng tuần, thu thập/làm sạch dữ liệu mẫu thử, tích hợp, E2E, bug fixing và hoàn thiện báo cáo/slide vào tệp `02`. |
+| **C03** | Tuyệt đối không đưa hạng mục thuộc danh sách **Out-of-Scope** (Task 01) vào bảng ước lượng. | ☐ Chưa đạt | - Ranh giới Out-of-scope đã chốt rõ tại `02_tuyen_bo_pham_vi.md` (Mục 1.2) và `03_wbs_phan_ra_cong_viec.md` (Mục 1.1): không đồng bộ API tín chỉ nhà trường, không nhận dạng đám đông CCTV, không tự thiết kế mạch phần cứng.<br>- Tệp `02` và `05` chưa điền dữ liệu nên chưa thể xác nhận hoàn tất tiêu chí trên bảng ước lượng cuối cùng. | **Nhận xét:** Baseline WBS sạch Out-of-scope; cần kiểm tra chéo lại khi bảng ước lượng được điền đủ.<br>**Khắc phục:** Khi điền tệp `02` và `05`, rà soát không đưa chi phí/giờ công cho mạch phần cứng tự chế, tích hợp tín chỉ hay camera CCTV vào dự toán. |
+| **C04** | Đã tách bạch và ước lượng đủ cả nguồn lực nhân sự (Human) lẫn phi nhân sự (Hạ tầng/GPU, Phần mềm/API, Dữ liệu, Ngân sách); sử dụng đơn vị đo thống nhất toàn bảng. | ☐ Chưa đạt | - Cấu trúc đề mục đã tách 4 nhóm trong `01_co_cau_va_nang_luc_nguon_luc.md`, `02_bang_uoc_luong_pert_wbs.md` (Mục 2–4) và `05_du_toan_chi_phi_va_ha_tang.md` (Mục 1–4).<br>- Toàn bộ các mục định lượng đều đang ghi *(Chưa có nội dung)*. | **Nhận xét:** Có cấu trúc phân tách RBS nhưng chưa có số liệu định lượng và đơn vị đo cụ thể.<br>**Khắc phục:** Thống nhất dùng `giờ công (person-hours)` cho nhân sự ở tệp `02`, dùng `GB RAM / giờ / cái` cho phần cứng–dữ liệu và `VNĐ` cho ngân sách ở tệp `05`. |
+
+### Nhóm B — Kiểm tra phương pháp và độ tin cậy số liệu
+
+| Mã | Tiêu chí kiểm tra | Trạng thái | Minh chứng đối chiếu | Nhận xét & Phương án khắc phục |
+| :---: | :--- | :---: | :--- | :--- |
+| **C05** | Mọi gói công việc WBS Cấp 3 đều áp dụng ước lượng 3 điểm PERT thỏa mãn `O <= M <= P` và tính chính xác `E = (O + 4M + P) / 6`, `sigma = (P - O) / 6`. | ☐ Chưa đạt | - `02_bang_uoc_luong_pert_wbs.md` (Mục 1 & 2) mới có tiêu đề `Phương Pháp Ước Lượng PERT (O, M, P, E, \sigma)`, chưa có công thức chi tiết và bảng tính cho 16 gói `1.1.1`–`1.4.3`. | **Nhận xét:** Chưa có dữ liệu `O, M, P, E, sigma` để kiểm chứng tính toán và cộng dồn Bottom-Up.<br>**Khắc phục:** Bổ sung công thức PERT chuẩn tại Mục 1 và tính đầy đủ `O, M, P, E, sigma` cho 16 gói WBS Cấp 3 (đảm bảo `O <= M <= P`), cộng dồn lên 4 nhánh Cấp 2 và toàn dự án. |
+| **C06** | Các gói công việc có độ bất định cao (`sigma` lớn hoặc chênh lệch `P - O` lớn) đã được đánh dấu cảnh báo rủi ro tiến độ. | ☐ Chưa đạt | - Rủi ro kỹ thuật đã có tại `01_so_dang_ky_rui_ro.md` (`R-01` ánh sáng/góc mặt, `R-02` cảm biến vân tay, `R-06` HTTPS/CORS, `R-08` trễ đường găng `1.3.1`, `1.3.2`, `1.3.4`).<br>- Bảng PERT ở `02_bang_uoc_luong_pert_wbs.md` chưa có `sigma` và cột cảnh báo rủi ro. | **Nhận xét:** Đã có Risk Register nhưng chưa liên kết định lượng với độ lệch chuẩn `sigma` trong bảng PERT.<br>**Khắc phục:** Bổ sung cột `Cảnh báo rủi ro / Mã RR` trong tệp `02`, đánh dấu các gói có `sigma` cao (như `1.3.2`, `1.3.5`, `1.4.2`) và tham chiếu `R-01`..`R-12`. |
+| **C07** | Có cột hoặc mục giải trình **Cơ sở ước lượng (Basis of Estimates)** rõ ràng (không điền số tròn cảm tính thiếu căn cứ). | ☐ Chưa đạt | - Chưa tìm thấy cột hoặc mục `Cơ sở ước lượng (Basis of Estimates)` trong `02_bang_uoc_luong_pert_wbs.md`. | **Nhận xét:** Thiếu hoàn toàn căn cứ ước lượng gắn với khối lượng đầu ra thực tế của từng gói.<br>**Khắc phục:** Thêm cột `Cơ sở ước lượng` tại Mục 2 tệp `02` (ví dụ: ~10 bảng ERD ở `1.2.2`, 4 phân hệ giao diện ở `1.3.3`–`1.3.4`, tập mẫu 10–15 người ở `1.4.1`–`1.4.2`). |
+| **C08** | Quỹ giờ làm việc áp dụng hệ số hiệu suất thực tế (`Focus Factor` 0.70–0.80), không giả định năng suất 100%; khoản **dự phòng rủi ro (10%–20%)** được tách thành dòng riêng, không giấu đệm tùy tiện. | ☐ Chưa đạt | - `01_co_cau_va_nang_luc_nguon_luc.md` (Mục 3), `02_bang_uoc_luong_pert_wbs.md` (Mục 4) và `05_du_toan_chi_phi_va_ha_tang.md` (Mục 4) hiện chưa có số liệu. | **Nhận xét:** Chưa có hệ số `Focus Factor` và chưa tách dòng dự phòng rủi ro `10%–20%`.<br>**Khắc phục:** Áp dụng `Focus Factor` (0.70–0.80) trong bảng quỹ giờ tệp `01`; tách riêng dòng `Quỹ dự phòng rủi ro (10%–20%)` cho cả giờ công (tệp `02`) và ngân sách (tệp `05`). |
+
+### Nhóm C — Kiểm tra đánh giá năng lực thực tế và cân bằng nguồn lực
+
+| Mã | Tiêu chí kiểm tra | Trạng thái | Minh chứng đối chiếu | Nhận xét & Phương án khắc phục |
+| :---: | :--- | :---: | :--- | :--- |
+| **C09** | Quỹ giờ khả dụng (`Available Hours`) của từng thành viên đã trừ lịch học chính khóa, lịch thi giữa kỳ/cuối kỳ và lịch bận cá nhân. | ☐ Chưa đạt | - Mục 3 của `01_co_cau_va_nang_luc_nguon_luc.md` đang trống, chưa có bảng quỹ giờ của 5 thành viên trong `danhsachnhom.md` (`Nguyễn Gia Tăng`, `Đinh Phúc Đông`, `Lê Thành Hiển`, `Trần Đức Thiện`, `Ngọ Thị Thu Hà`). | **Nhận xét:** Chưa chứng minh được tổng quỹ giờ rảnh thực tế theo tuần sau khi trừ lịch học/thi.<br>**Khắc phục:** Khảo sát lịch học và lịch thi cuối kỳ của 5 thành viên, lập bảng `Available Hours = Số tuần × Giờ rảnh/tuần × Focus_Factor` trong tệp `01`. |
+| **C10** | Sau khi cân bằng tải, **không có thành viên nào bị quá tải (`Utilization > 100%`)** và chênh lệch `Utilization %` giữa thành viên cao nhất và thấp nhất ở mức hợp lý (khuyến nghị `<= 20%`). | ☐ Chưa đạt | - `03_danh_gia_va_can_bang_nguon_luc.md` (Mục 1 & 3) chưa có bảng tính `Utilization %` và so sánh Trước – Sau điều chỉnh.<br>- **Phát hiện lệch phân công:** `04_raci_va_kiem_soat_pham_vi.md` giao Backend/CSDL/AI cho `Lê Thành Hiển` và Frontend/Vân tay cho `Trần Đức Thiện`; trong khi `H2_anh_xa_pham_vi_github_projects.md` lại giao CSDL/Backend/Phần cứng cho `Trần Đức Thiện` và AI/Web/Kiosk cho `Lê Thành Hiển`. | **Nhận xét:** Chưa có số liệu `Utilization %` và tồn tại xung đột vai trò kỹ thuật giữa tài liệu RACI (Task 01) và GitHub Projects (Task 02).<br>**Khắc phục:** Tính `Utilization %` trước–sau cân bằng tải tại tệp `03` (giữ mọi người `<= 100%`, chênh lệch `<= 20%`); đồng thời họp nhóm thống nhất dứt điểm phạm vi kỹ thuật của `Lê Thành Hiển` và `Trần Đức Thiện`. |
+| **C11** | Đã hoàn thành **Skill Matrix**, chỉ rõ các **Skill Gap** và **Single Point of Failure**, kèm phương án đào tạo/dự phòng cụ thể. | ☐ Chưa đạt | - Mục 2 của `01_co_cau_va_nang_luc_nguon_luc.md` (Skill Matrix) và Mục 2 của `03_danh_gia_va_can_bang_nguon_luc.md` (Skill Gap & SPOF) đều đang trống. | **Nhận xét:** Chưa đánh giá năng lực thang 1–5 và chưa chỉ rõ điểm đơn độc (đặc biệt ở module AI nhận dạng mặt, Liveness Detection và tích hợp cảm biến vân tay).<br>**Khắc phục:** Hoàn thành `Skill Matrix` (thang 1–5) ở tệp `01`; liệt kê các `Skill Gap` & `SPOF` kèm giải pháp `Pair Work` / `Backup` ở tệp `03`. |
+| **C12** | Đã đánh giá tính khả thi của dữ liệu, cấu hình phần cứng/Cloud và chi phí; có phương án dự phòng miễn phí/khả thi nếu vượt hạn mức. | ☐ Chưa đạt | - `01_so_dang_ky_rui_ro.md` đã nêu biện pháp ứng phó cho cảm biến vân tay (`R-02`, `R-12`), HTTPS/CORS (`R-06`), dữ liệu mẫu (`R-11`).<br>- Tuy nhiên, tệp `01` (Mục 4), tệp `03` và tệp `05` chưa kê khai cấu hình máy/thiết bị thực tế, chi phí dự kiến (Webcam, cảm biến AS608/R307/USB, VPS) và phương án thay thế miễn phí. | **Nhận xét:** Đã có góc nhìn rủi ro ở `docs/03_giam_sat_rui_ro/` nhưng chưa có bảng kiểm kê hạ tầng, dữ liệu và ngân sách chi tiết tại hồ sơ Task 03.<br>**Khắc phục:** Liệt kê thiết bị hiện có (laptop, Webcam, cảm biến vân tay) tại tệp `01`; lập dự toán + phương án miễn phí (Localhost/LAN, Docker, Colab/Kaggle, Let's Encrypt) tại tệp `05` và đánh giá khả thi tại tệp `03`. |
+
+### Nhóm D — Kiểm tra tính đồng bộ với GitHub Projects và kỷ luật Git
+
+| Mã | Tiêu chí kiểm tra | Trạng thái | Minh chứng đối chiếu | Nhận xét & Phương án khắc phục |
+| :---: | :--- | :---: | :--- | :--- |
+| **C13** | Trường `Estimate` và `Start Date`/`Target Date` trên **GitHub Projects** (Task 02) đã được cập nhật khớp với kết quả PERT sau cân bằng tải. | ☐ Chưa đạt | - `H2_anh_xa_pham_vi_github_projects.md` mới ghi nhận 16 Issues (`#1`–`#16`), người phụ trách, nhãn Labels và cột Kanban (`Done`: 2, `In Progress`: 3, `To Do`: 2, `Backlog`: 9) trên `Quản lý nhiệm vụ` (`projects/5`); chưa có giá trị `Estimate` (theo `E`) và `Start Date`/`Target Date`. | **Nhận xét:** Chưa thể đồng bộ `Estimate` và ngày thực hiện do bảng PERT (`02`) và cân bằng tải (`03`) chưa hoàn tất.<br>**Khắc phục:** Sau khi chốt tệp `02` và `03`, cập nhật `Estimate`, `Start Date`, `Target Date` cho 16 Issues trên GitHub Projects và cập nhật lại bảng đối chiếu trong `H2_anh_xa_pham_vi_github_projects.md`. |
+| **C14** | 100% thành viên có tên trong `danhsachnhom.md` tự tham gia ước lượng phần việc của mình và có ít nhất **01 commit** mang mã `[task03]` từ tài khoản GitHub cá nhân. | ☐ Chưa đạt | - Kiểm tra `git log --grep="task03"`: trước khi hoàn thiện tệp này mới có **01 commit** `0c80e90` của `nguyengiatang <fcten667@gmail.com>` (khởi tạo thư mục); sau khi commit tệp `04` sẽ có thêm commit `[task03]` của `Lê Thành Hiển <2451160774@e.tlu.edu.vn>`.<br>- 3 thành viên còn lại (`Đinh Phúc Đông`, `Trần Đức Thiện`, `Ngọ Thị Thu Hà`) chưa có commit `[task03]`. | **Nhận xét:** Mới có 2/5 thành viên tham gia commit `[task03]` (tính cả commit tệp `04`).<br>**Khắc phục:** Phân công 3 thành viên còn lại hoàn thiện và tự commit các tệp `01`, `02`, `03`, `05` bằng tài khoản GitHub cá nhân đúng mẫu `docs(nhom03-66httt1): [task03] ...`. |
+| **C15** | Không commit vào nhánh `main`, không sửa tệp gốc (`README.md`, `.gitignore`, `_template_nhom/`), không đẩy tệp rác (`~$*`, `*.zip`, `node_modules/`...). | ☑ Đạt | - Kiểm tra `git branch --show-current`: đang làm việc đúng trên nhánh `nhom03-66httt1`, không commit vào `main`.<br>- Kiểm tra cây thư mục nhóm: toàn bộ tệp thuộc `nhom03-66httt1/`, không chỉnh sửa `README.md`, `.gitignore`, `_template_nhom/`, không phát sinh tệp tạm/tệp rác. | **Nhận xét:** Tuân thủ tốt quy chuẩn Git của học phần.<br>**Khắc phục / Duy trì:** Luôn kiểm tra `git status` trước khi `git add nhom03-66httt1/`, dùng `git pull --rebase origin nhom03-66httt1` khi đồng bộ code/tài liệu. |
+
+---
+
+## 2. Đánh Giá Chi Tiết Theo Các Trục Kiểm Tra Trọng Tâm
+
+### 2.1. Kiểm tra tính đầy đủ của WBS (Đối chiếu Baseline & Công việc ẩn)
+- **Điểm đạt:** Cây WBS 3 cấp tại [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) đã bao phủ đủ 3 nhánh phạm vi trong [02_tuyen_bo_pham_vi.md](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md) với **16 gói công việc** (`1.1.1`–`1.4.3`), tách bạch phần bắt buộc (`Must-have`) với phần tùy chọn (`1.3.5` *Should-have*, `1.3.6` *Could-have*), loại trừ đúng 3 hạng mục `Out-of-scope` và đã ánh xạ 1-1 lên 16 GitHub Issues (`#1`–`#16`).
+- **Điểm thiếu:** Giai đoạn ước lượng trong `03-uoc-luong-nguon-luc/` chưa chuyển 16 gói này thành bảng ước lượng giờ công (`02_bang_uoc_luong_pert_wbs.md`), đồng thời chưa bóc tách giờ công cho **họp nhóm định kỳ** và **thu thập/chuẩn hóa dữ liệu mẫu khuôn mặt – vân tay**.
+
+### 2.2. Kiểm tra phương pháp, công thức PERT và tính hợp lý của `O, M, P`
+- **Thực trạng:** Tệp `02_bang_uoc_luong_pert_wbs.md` chưa có bộ số liệu `O`, `M`, `P`, nên chưa thể nghiệm thu tính hợp lệ `O <= M <= P` và độ chính xác của `E = (O + 4*M + P)/6`, `sigma = (P - O)/6`.
+- **Yêu cầu khi bổ sung `O, M, P` cho đề tài:**
+  - Các gói kỹ thuật cốt lõi và rủi ro cao (`1.3.2` AI nhận dạng khuôn mặt + cảm biến vân tay + Enrollment; `1.3.5` Liveness + FAR/FRR; `1.4.2` Deploy HTTPS/CORS + E2E) phải thể hiện biên độ `P - O` lớn hơn các gói tài liệu thuần túy (`1.1.1`, `1.1.2`) và có cột **Cơ sở ước lượng** đi kèm.
+  - Phải cộng dồn Bottom-Up từ 16 gói Cấp 3 lên 4 nhánh Cấp 2 và tách riêng dòng **Quỹ dự phòng rủi ro 10%–20% tổng `E`**.
+
+### 2.3. Kiểm tra phân bổ nguồn lực & tính nhất quán giữa thời gian với năng lực nhân sự
+- **Thiếu dữ liệu định lượng:** Chưa có bảng `Available Hours` (đã trừ lịch học/thi + nhân `Focus Factor` 0.70–0.80) tại `01_co_cau_va_nang_luc_nguon_luc.md` và bảng `Utilization %` tại `03_danh_gia_va_can_bang_nguon_luc.md`.
+- **Mâu thuẫn phân công cần xử lý ngay (Cross-document Inconsistency):**
+  - Theo `01_tong_quan_va_muc_tieu.md` & `04_raci_va_kiem_soat_pham_vi.md`: **Lê Thành Hiển** phụ trách CSDL, Backend API & AI khuôn mặt; **Trần Đức Thiện** phụ trách Frontend Web/Kiosk & Cảm biến vân tay.
+  - Theo `H2_anh_xa_pham_vi_github_projects.md`: **Lê Thành Hiển** đang gắn với Issue `#2` (AI/Phần cứng), `#3` (Web SV/GV), `#4` (Admin/Kiosk), `#5` (Liveness); còn **Trần Đức Thiện** đang gắn với `#13`, `#14`, `#1` (Kiến trúc, CSDL, Backend) và `#4`, `#8`.
+  - **Khuyến nghị:** Nhóm cần thống nhất lại vai trò thực tế của hai lập trình viên trước khi điền bảng `Skill Matrix` (`01`), phân bổ `E` (`02`) và tính `Utilization %` (`03`) để tránh sai lệch khi cân bằng tải.
+
+### 2.4. Kiểm tra các rủi ro liên quan đến nguồn lực, hạ tầng và chi phí
+- **Điểm mạnh:** Sổ đăng ký rủi ro [01_so_dang_ky_rui_ro.md](../../../docs/03_giam_sat_rui_ro/01_so_dang_ky_rui_ro.md) đã nhận diện đầy đủ 12 rủi ro (`R-01` đến `R-12`), trong đó có rủi ro quá tải/đường găng (`R-08`), dữ liệu mẫu đo FAR/FRR (`R-11`), hư hỏng phần cứng Webcam/cảm biến vân tay (`R-12`) và hạ tầng HTTPS/CORS WebRTC (`R-06`).
+- **Điểm cần hoàn thiện:** Cần lượng hóa cụ thể chi phí thiết bị ngoại vi (Webcam, cảm biến vân tay AS608/R307 hoặc USB), chi phí VPS/tên miền (nếu dùng) và **phương án miễn phí dự phòng** (chạy Localhost/LAN khi Demo, Let's Encrypt SSL miễn phí, dùng Webcam laptop + mẫu kiểm thử nội bộ) vào tệp `05_du_toan_chi_phi_va_ha_tang.md`, kèm khoản dự phòng `10%–20%`.
+
+---
+
+## 3. Kế Hoạch Khắc Phục Để Hoàn Thành Nhiệm Vụ 03
+
+| Thứ tự | Tệp / Công cụ cần cập nhật | Tiêu chí liên quan | Hành động cụ thể | Phụ trách đề xuất |
+| :---: | :--- | :---: | :--- | :---: |
+| **1** | Thống nhất phân công & [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md) | `C04`, `C08`, `C09`, `C11`, `C12` | Chốt lại phân công `Lê Thành Hiển` / `Trần Đức Thiện`; lập RBS 4 nhóm, `Skill Matrix` (1–5), bảng `Available Hours` (trừ lịch học/thi, `Focus Factor` 0.70–0.80) và kiểm kê thiết bị/hạ tầng hiện có; commit `[task03]`. | PM & BA *(cả nhóm xác nhận giờ rảnh)* |
+| **2** | [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md) | `C01`–`C08` | Lập bảng PERT (`O, M, P, E, sigma`), `Basis of Estimates`, cảnh báo rủi ro cho 16 gói `1.1.1`–`1.4.3` + công việc ẩn; tách dòng dự phòng `10%–20%`; commit `[task03]`. | Dev 1 & Dev 2 *(ước lượng kỹ thuật)*, PM tổng hợp |
+| **3** | [05_du_toan_chi_phi_va_ha_tang.md](./05_du_toan_chi_phi_va_ha_tang.md) | `C03`, `C04`, `C08`, `C12` | Lập dự toán nhân công quy đổi, chi phí Webcam/cảm biến vân tay, VPS/Cloud/SSL, phương án miễn phí thay thế và quỹ dự phòng `10%–20%`; commit `[task03]`. | QA (`Ngọ Thị Thu Hà`) |
+| **4** | [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md) | `C10`, `C11`, `C12` | Tính `Utilization %` trước điều chỉnh, phân tích `Skill Gap` & `SPOF`, thực hiện Resource Leveling/Smoothing để mọi thành viên `<= 100%` (chênh lệch `<= 20%`), lập bảng Trước – Sau; commit `[task03]`. | PM & QA |
+| **5** | GitHub Projects (`projects/5`) & [H2_anh_xa_pham_vi_github_projects.md](../../../docs/02_ke_hoach/H2_anh_xa_pham_vi_github_projects.md) | `C13`, `C14` | Cập nhật `Estimate` (theo `E`), `Start Date`, `Target Date` cho `#1`–`#16` trên GitHub Projects; đảm bảo 5/5 thành viên có commit `[task03]`. | PM (`Nguyễn Gia Tăng`) & cả nhóm |
+| **6** | [04_checklist_kiem_tra_uoc_luong.md](./04_checklist_kiem_tra_uoc_luong.md) | `C01`–`C15` | Rà soát lần cuối toàn bộ hồ sơ sau khi các bước 1–5 hoàn tất, cập nhật lại trạng thái `[x]` và minh chứng thực tế trước khi nộp bài. | Lê Thành Hiển / QA |
