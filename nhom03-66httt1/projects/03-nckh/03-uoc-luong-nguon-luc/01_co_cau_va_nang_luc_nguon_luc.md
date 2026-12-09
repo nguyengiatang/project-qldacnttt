@@ -1,6 +1,6 @@
 # 1. Cơ Cấu Và Năng Lực Nguồn Lực
 
-- **Người thực hiện:** Nguyễn Gia Tăng (`2451160826` – Thành viên 1 / PM)
+- **Người thực hiện:** Trần Đức Thiện (`2451160828` – Thành viên 1 / PM)
 - **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
 - **Đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Nhiệm vụ:** Nhiệm vụ 03 – Ước lượng nguồn lực (`03-uoc-luong-nguon-luc`)
