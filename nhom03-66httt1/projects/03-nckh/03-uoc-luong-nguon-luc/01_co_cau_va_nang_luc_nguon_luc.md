@@ -1,6 +1,6 @@
 # 1. Cơ Cấu Và Năng Lực Nguồn Lực
 
-- **Người thực hiện:** Trần Đức Thiện (`2451160828` – Thành viên 1 / PM)
+- **Người thực hiện:** Trần Đức Thiện (`2451160828` – Thành viên 4 / Dev 2)
 - **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
 - **Đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Nhiệm vụ:** Nhiệm vụ 03 – Ước lượng nguồn lực (`03-uoc-luong-nguon-luc`)
@@ -59,7 +59,7 @@ RBS – Hệ thống quản lý điểm danh sinh viên (Khuôn mặt & Vân tay
 | 6 | **AI Nhận dạng khuôn mặt** (OpenCV, InsightFace/FaceNet, Liveness) | 2 | 1 | **3** | 2 | 1 |
 | 7 | **Phần cứng & Cảm biến vân tay** (AS608/R307, USB/UART, SDK) | 2 | 1 | 2 | **3** | 2 |
 | 8 | **Kiểm thử & Đảm bảo chất lượng** (Test Plan/Case, E2E, FAR/FRR) | 3 | 3 | 3 | 3 | **4** |
-| | **Điểm trung bình năng lực** | **2.75** | **2.50** | **3.13** | **3.00** | **2.50** |
+| | **Điểm trung bình năng lực** | **2.75** | **2.50** | **3.13** | **3.00** | **2.38** |
 
 ### 2.3. Đánh giá năng lực từng thành viên & Nhận diện khoảng trống kỹ năng (Skill Gap)
 1. **Nguyễn Gia Tăng (PM):** Mạnh về điều phối, lập kế hoạch (WBS, GitHub Projects, Git workflow) và nắm tổng quan kỹ thuật (Backend/DB mức 3). Cần hỗ trợ điều phối phân công rõ giữa 2 Dev để tránh chồng chéo.
@@ -100,23 +100,27 @@ RBS – Hệ thống quản lý điểm danh sinh viên (Khuôn mặt & Vân tay
 
 ## 4. Hạ Tầng, Thiết Bị Và Công Cụ Hiện Có
 
-### 4.1. Thống kê phần cứng & thiết bị
+### 4.1. Thống kê phần cứng, thiết bị & Cloud thử nghiệm
 | Hạng mục | Thông số / Mô tả hiện có | Tình trạng | Mục đích sử dụng |
 | :--- | :--- | :---: | :--- |
-| **Laptop cá nhân (5 máy)** | CPU Core i5/Ryzen 5 trở lên, RAM 8GB–16GB, SSD, Windows 10/11 | Sẵn có (5/5) | Lập trình Backend, Frontend, chạy AI nhận dạng mặt & kiểm thử |
-| **Webcam / Camera** | Webcam tích hợp Laptop (720p) + 01 Webcam USB HD rời (nếu cần góc cố định) | Sẵn có / Dự phòng | Thu nhận luồng video khuôn mặt tại Trạm điểm danh Kiosk |
-| **Cảm biến vân tay** | Module quang học **AS608 / R307** (kèm USB-TTL) hoặc đầu đọc vân tay USB | Cần trang bị (1 bộ) | Lấy mẫu Enrollment và quét vân tay xác thực lớp 2 tại Kiosk |
+| **Laptop cá nhân (5 máy)** | CPU Core i5 / Ryzen 5 trở lên, RAM `8–16 GB`, ổ cứng SSD, **GPU tích hợp (onboard) hoặc GPU rời cơ bản (`0–4 GB VRAM`)**, Windows 10/11 | Sẵn có (`5/5`) | Lập trình Backend, Frontend, chạy inference AI nhận dạng khuôn mặt trên CPU (`< 1s/lượt`, không yêu cầu GPU rời) & kiểm thử |
+| **Cloud thử nghiệm (Colab / Kaggle)** | Google Colab / Kaggle (**GPU T4 miễn phí** theo phiên/tuần) | Miễn phí (`Free Tier`) | Benchmark, đánh giá thử nghiệm hàng loạt mô hình/ngưỡng FAR/FRR khi cần GPU tăng tốc |
+| **Webcam / Camera** | Webcam tích hợp Laptop (`720p`, `30fps`) + 01 Webcam USB HD rời (nếu cần góc cố định) | Sẵn có / Dự phòng | Thu nhận luồng video khuôn mặt tại Trạm điểm danh Kiosk |
+| **Cảm biến vân tay** | Module quang học **AS608 / R307** (kèm mạch USB-TTL `CH340/CP2102`) hoặc đầu đọc vân tay USB | Cần trang bị (`1` bộ) | Lấy mẫu Enrollment và quét vân tay xác thực lớp 2 tại Kiosk |
 | **Trạm Kiosk (Edge)** | Dùng 01 Laptop của thành viên kết nối trực tiếp Webcam + Cảm biến vân tay | Sẵn có (tận dụng) | Đóng vai trò trạm điểm danh tại phòng học khi chạy Demo |
 
-### 4.2. Thống kê phần mềm, nền tảng & công cụ miễn phí
-| Nhóm công cụ | Công cụ cụ thể | Chi phí | Mục đích sử dụng |
+*Ghi chú đồng bộ:* Bảng cấu hình chi tiết từng máy (model CPU/RAM/GPU từng thành viên) được rà soát và ghi nhận thực tế khi khởi tạo môi trường ở gói `1.1.3`.
+
+### 4.2. Thống kê phần mềm, nền tảng, API & dữ liệu
+| Nhóm công cụ | Công cụ cụ thể | Chi phí / Hạn mức | Mục đích sử dụng |
 | :--- | :--- | :---: | :--- |
 | **Quản lý dự án & Mã nguồn** | Git, GitHub, GitHub Projects (`projects/5`), VS Code | Miễn phí | Lưu trữ tài liệu/code, quản lý Backlog, Issues, Kanban & PR |
 | **Thiết kế & Tài liệu** | Draw.io, Figma (Free), Markdown, Excel / MS Project | Miễn phí | Vẽ sơ đồ kiến trúc, ERD, Wireframe, biểu đồ Gantt & báo cáo |
-| **Backend, AI & CSDL** | Python 3.10+, OpenCV, InsightFace/FaceNet, MySQL/PostgreSQL, Docker | Miễn phí | Phát triển API, mô hình nhận dạng khuôn mặt và quản trị CSDL |
-| **Triển khai & Bảo mật** | Localhost / LAN, Vercel (Frontend), Let's Encrypt SSL (HTTPS) | Miễn phí | Chạy thử nghiệm, bảo mật WebRTC Camera qua HTTPS & CORS |
-| **Server / Cloud Demo** | VPS (1–2 vCPU, 2–4GB RAM) hoặc Docker Local/Ngrok dự phòng | Cần dự toán (hoặc miễn phí qua LAN) | Chạy Backend API, AI Service & CSDL khi triển khai Demo từ xa |
-| **Dữ liệu kiểm thử** | Bộ mẫu khuôn mặt & vân tay nội bộ (10–15 sinh viên tình nguyện) | Miễn phí (nội bộ) | Thử nghiệm Enrollment, điểm danh Kiosk và đo tỷ lệ FAR/FRR |
+| **Backend, AI & CSDL** | Python 3.10+, FastAPI/Flask, OpenCV, InsightFace/FaceNet, MySQL/PostgreSQL, Docker | Miễn phí (OSS) | Phát triển API, mô hình nhận dạng khuôn mặt và quản trị CSDL |
+| **API & Dịch vụ ngoài** | **Không dùng API AI trả phí (LLM / Cloud Vision)**; chỉ ~20 RESTful API nội bộ | `0 VNĐ` (`0 token`) | Tự chủ hoàn toàn tốc độ gọi & tránh phụ thuộc quota bên thứ 3 *(xem chi tiết tại File `05` Mục `3.2`)* |
+| **Triển khai & Bảo mật** | Localhost / LAN, Vercel (Frontend, `< 100 GB/tháng`), Let's Encrypt SSL (HTTPS) | Miễn phí | Chạy thử nghiệm, bảo mật WebRTC Camera qua HTTPS & CORS |
+| **Server / Cloud Demo** | VPS (`1–2 vCPU`, `2–4 GB RAM`, `20–40 GB SSD`) hoặc Docker Local/Ngrok dự phòng | Cần dự toán (hoặc miễn phí qua LAN) | Chạy Backend API, AI Service & CSDL khi triển khai Demo từ xa |
+| **Dữ liệu kiểm thử** | Bộ mẫu khuôn mặt & vân tay nội bộ (`10–15` SV tình nguyện, `~100–150 MB`) + Excel giả lập (`< 50 MB`) | Miễn phí (nội bộ, tự nguyện) | Thử nghiệm Enrollment, Kiosk và đo FAR/FRR *(giấy phép & đồng thuận chi tiết tại File `05` Mục `3.3`)* |
 
 ---
 

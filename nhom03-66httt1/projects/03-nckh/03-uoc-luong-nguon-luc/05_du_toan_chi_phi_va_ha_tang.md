@@ -49,7 +49,7 @@ flowchart LR
 
 | Phân lớp / Môi trường | Yêu cầu hạ tầng tối thiểu | Yêu cầu phi chức năng & bảo mật | Gói WBS liên quan |
 | :--- | :--- | :--- | :---: |
-| **1. Môi trường phát triển (Local Dev)** | 5 Laptop cá nhân (CPU Core i5 / Ryzen 5 trở lên, RAM 8–16 GB, SSD, Windows 10/11), chạy đồng bộ Python 3.10+, Node.js 18+, Docker Compose, MySQL/PostgreSQL local. | Dễ tái lập môi trường giữa 5 thành viên; hỗ trợ kết nối trực tiếp cổng USB/COM để test Webcam và cảm biến vân tay sớm. | `1.1.3`, `1.3.1`–`1.3.6` |
+| **1. Môi trường phát triển (Local Dev)** | 5 Laptop cá nhân (CPU Core i5 / Ryzen 5 trở lên, RAM `8–16 GB`, SSD, **GPU tích hợp / onboard hoặc rời `0–4 GB VRAM`**, Windows 10/11), chạy đồng bộ Python 3.10+, Node.js 18+, Docker Compose, MySQL/PostgreSQL local. | Dễ tái lập môi trường giữa 5 thành viên; hỗ trợ kết nối trực tiếp cổng USB/COM để test Webcam và cảm biến vân tay sớm; inference chạy CPU ổn định. | `1.1.3`, `1.3.1`–`1.3.6` |
 | **2. Trạm điểm danh Kiosk (Edge Device)** | 01 máy trạm (tận dụng Laptop thành viên) kết nối trực tiếp **Webcam HD (720p/1080p, 30fps)** và **Module cảm biến vân tay AS608/R307** (qua mạch USB-TTL) hoặc đầu đọc USB. | Quét tuần tự từng sinh viên, thời gian phản hồi mục tiêu `< 3 giây/lượt` (`R-05`), chạy inference CPU ổn định `< 1 giây/lượt`, không cần GPU rời. | `1.1.3`, `1.3.2`, `1.3.4`, `1.4.1` |
 | **3. Môi trường triển khai Demo (Server / Cloud)** | 01 VPS cấu hình **1–2 vCPU, 2–4 GB RAM, 20–40 GB SSD** chạy Ubuntu/Docker (Backend API + AI Service + CSDL) kết hợp Hosting Frontend (Vercel/Netlify hoặc Nginx). *Có kịch bản dự phòng chạy Docker Localhost + mạng LAN/Ngrok.* | **Bắt buộc có HTTPS (SSL/TLS)** để trình duyệt cấp quyền mở Camera WebRTC tại Kiosk (`R-06`); cấu hình **CORS** chuẩn xác giữa Frontend và Backend. | `1.4.2`, `1.4.3` |
 | **4. Mạng, Bảo mật & Lưu trữ dữ liệu** | Mạng LAN/Wi-Fi nội bộ ổn định tại phòng học khi Demo; dung lượng lưu trữ tối thiểu `1–2 GB` cho CSDL, mã nguồn, log và bộ mẫu sinh trắc thử nghiệm (~100–150 MB). | Mã hóa mật khẩu (`Bcrypt/Argon2`), xác thực `JWT` + phân quyền `RBAC`, chỉ lưu **vector đặc trưng khuôn mặt & template vân tay đã mã hóa** (`R-03`), hạn chế lưu ảnh thô. | `1.2.1`, `1.2.2`, `1.3.1`, `1.4.2` |
@@ -71,17 +71,18 @@ flowchart LR
 | STT | Hạng mục hạ tầng | Giải pháp / Công nghệ dự kiến | Thông số kỹ thuật / Quy mô | Thời gian sử dụng | Tình trạng & Nguồn cung | Gói WBS |
 | :-: | :--- | :--- | :--- | :---: | :--- | :---: |
 | 1 | **Máy chủ ứng dụng & AI (VPS Demo)** | VPS Linux (Ubuntu 22.04 LTS + Docker Compose) | `1–2 vCPU`, `2–4 GB RAM`, `20–40 GB SSD`, băng thông không giới hạn / `>= 1 TB/tháng` | 2 tháng *(GĐ 3–4: triển khai thử, E2E & bảo vệ)* | Cần thuê dịch vụ *(có phương án thay thế miễn phí: Docker Localhost + LAN / Ngrok)* | `1.4.2`, `1.4.3` |
-| 2 | **Hosting Frontend (Web Portal & Kiosk UI)** | Vercel / Netlify *(hoặc Nginx trực tiếp trên VPS)* | Gói Hobby / Free: hỗ trợ CI/CD tự động từ GitHub, CDN, tự động cấp HTTPS | 8 tuần *(toàn dự án)* | Miễn phí (`Free Tier`) | `1.3.3`, `1.3.4`, `1.4.2` |
-| 3 | **Tên miền (Domain) & Chứng chỉ SSL/TLS** | Subdomain miễn phí (`*.vercel.app`, DuckDNS / `nip.io`) + **Let's Encrypt SSL** | Chứng chỉ HTTPS TLS 1.2/1.3 tự động gia hạn qua Certbot, phục vụ WebRTC Camera (`R-06`) | 2 tháng *(triển khai & bảo vệ)* | Miễn phí (`0 VNĐ`; *không bắt buộc mua tên miền `.com/.vn` trong phạm vi đồ án*) | `1.4.2` |
-| 4 | **Cơ sở dữ liệu quan hệ (DBMS)** | **MySQL 8.0** hoặc **PostgreSQL 15** *(chạy container Docker)* | 10 bảng quan hệ (`Users`, `Students`, `Lecturers`, `Courses`, `Classes`, `Schedules`, `AttendanceSessions`, `AttendanceRecords`, `KioskDevices`, `Biometrics`); quy mô ~500–2.000 bản ghi thử nghiệm | 8 tuần *(Local Dev + VPS)* | Mã nguồn mở, miễn phí (`0 VNĐ`) | `1.2.2`, `1.3.1`, `1.4.2` |
-| 5 | **Lưu trữ tệp & Sao lưu dữ liệu (Storage)** | Ổ SSD trên VPS/Local + GitHub Repository + Google Drive nội bộ | - Bộ mẫu khuôn mặt & vân tay nội bộ (10–15 SV): `~100–150 MB`<br>- File Excel mẫu, báo cáo PDF/Excel xuất ra & log đo FAR/FRR: `< 50 MB`<br>- Mã nguồn, tài liệu, Slide, Video Demo: `< 1 GB` | 8 tuần | Tích hợp sẵn trong VPS/Laptop & gói miễn phí (`0 VNĐ`) | `1.3.1`, `1.3.2`, `1.4.1`, `1.4.3` |
-| 6 | **Hạ tầng mạng & Tunnel dự phòng** | Mạng LAN/Wi-Fi phòng học + **Ngrok** *(dự phòng HTTPS Local)* | Kết nối ổn định giữa Kiosk và Server; hỗ trợ chuyển nhanh về `http://localhost` khi mất mạng (`R-06`) | 8 tuần | Sẵn có / Miễn phí (`Free Tier`) | `1.1.3`, `1.4.2` |
+| 2 | **Cloud thử nghiệm AI (Benchmark)** | **Google Colab / Kaggle** | GPU **Tesla T4** miễn phí (giới hạn phiên/tuần theo chính sách nền tảng; `~12–16 GB VRAM` khi được cấp) | Theo đợt *(GĐ 3–4: đo FAR/FRR hàng loạt)* | Miễn phí (`Free Tier`, `0 VNĐ`) | `1.3.2`, `1.3.5` |
+| 3 | **Hosting Frontend (Web Portal & Kiosk UI)** | Vercel / Netlify *(hoặc Nginx trực tiếp trên VPS)* | Gói Hobby / Free: hỗ trợ CI/CD tự động từ GitHub, CDN, `< 100 GB bandwidth/tháng`, tự động cấp HTTPS | 8 tuần *(toàn dự án)* | Miễn phí (`Free Tier`) | `1.3.3`, `1.3.4`, `1.4.2` |
+| 4 | **Tên miền (Domain) & Chứng chỉ SSL/TLS** | Subdomain miễn phí (`*.vercel.app`, DuckDNS / `nip.io`) + **Let's Encrypt SSL** | Chứng chỉ HTTPS TLS 1.2/1.3 tự động gia hạn qua Certbot, phục vụ WebRTC Camera (`R-06`) | 2 tháng *(triển khai & bảo vệ)* | Miễn phí (`0 VNĐ`; *không bắt buộc mua tên miền `.com/.vn` trong phạm vi đồ án*) | `1.4.2` |
+| 5 | **Cơ sở dữ liệu quan hệ (DBMS)** | **MySQL 8.0** hoặc **PostgreSQL 15** *(chạy container Docker)* | 10 bảng quan hệ (`Users`, `Students`, `Lecturers`, `Courses`, `Classes`, `Schedules`, `AttendanceSessions`, `AttendanceRecords`, `KioskDevices`, `Biometrics`); quy mô ~500–2.000 bản ghi thử nghiệm | 8 tuần *(Local Dev + VPS)* | Mã nguồn mở, miễn phí (`0 VNĐ`) | `1.2.2`, `1.3.1`, `1.4.2` |
+| 6 | **Lưu trữ tệp & Sao lưu dữ liệu (Storage)** | Ổ SSD trên VPS/Local + GitHub Repository + Google Drive nội bộ | - Bộ mẫu khuôn mặt & vân tay nội bộ (10–15 SV): `~100–150 MB`<br>- File Excel mẫu, báo cáo PDF/Excel xuất ra & log đo FAR/FRR: `< 50 MB`<br>- Mã nguồn, tài liệu, Slide, Video Demo: `< 1 GB` | 8 tuần | Tích hợp sẵn trong VPS/Laptop & gói miễn phí (`0 VNĐ`) | `1.3.1`, `1.3.2`, `1.4.1`, `1.4.3` |
+| 7 | **Hạ tầng mạng & Tunnel dự phòng** | Mạng LAN/Wi-Fi phòng học + **Ngrok** *(dự phòng HTTPS Local)* | Kết nối ổn định giữa Kiosk và Server; hỗ trợ chuyển nhanh về `http://localhost` khi mất mạng (`R-06`) | 8 tuần | Sẵn có / Miễn phí (`Free Tier`) | `1.1.3`, `1.4.2` |
 
 ### 2.2. Danh sách Phần cứng & Thiết bị ngoại vi Kiosk (RBS Nhóm 2 – File `01`)
 
 | STT | Nhóm RBS | Thiết bị phần cứng | Thông số kỹ thuật cụ thể | Số lượng | Tình trạng | Mục đích sử dụng |
 | :-: | :---: | :--- | :--- | :---: | :---: | :--- |
-| 1 | `2.1` | **Laptop phát triển cá nhân** | CPU Core i5 / Ryzen 5 trở lên, RAM `8–16 GB`, ổ cứng SSD, Windows 10/11 | 5 máy | Sẵn có (`5/5`) | Lập trình Backend, Frontend, chạy AI nhận dạng khuôn mặt trên CPU và kiểm thử |
+| 1 | `2.1` | **Laptop phát triển cá nhân** | CPU Core i5 / Ryzen 5 trở lên, RAM `8–16 GB`, ổ cứng SSD, **GPU tích hợp (onboard) hoặc GPU rời cơ bản (`0–4 GB VRAM`)**, Windows 10/11 | 5 máy | Sẵn có (`5/5`) | Lập trình Backend, Frontend, chạy AI nhận dạng khuôn mặt trên CPU (`< 1s/lượt`, không cần GPU rời) và kiểm thử |
 | 2 | `2.2` | **Thiết bị Trạm Kiosk (Edge)** | Tận dụng 01 Laptop của thành viên làm máy trạm tại lớp | 1 bộ | Sẵn có *(tận dụng)* | Kết nối đồng thời Webcam + Cảm biến vân tay, chạy giao diện điểm danh Kiosk |
 | 3 | `2.3` | **Webcam tích hợp Laptop** | Độ phân giải HD `720p`, tốc độ `30fps` | 5 chiếc | Sẵn có | Phát triển và kiểm thử nhận dạng khuôn mặt giai đoạn đầu; dự phòng cho Kiosk |
 | 4 | `2.3` | **Webcam USB HD rời** *(dự phòng góc cố định)* | Độ phân giải HD `720p/1080p`, `30fps`, chuẩn cắm USB Plug & Play | 1 chiếc | Cần dự toán *(tùy chọn)* | Cố định góc chụp ổn định tại trạm Kiosk, cải thiện chất lượng ảnh trong buổi bảo vệ |
@@ -89,7 +90,9 @@ flowchart LR
 
 ---
 
-## 3. Danh Sách Công Cụ Phát Triển, Quản Lý Mã Nguồn, Thiết Kế Và Kiểm Thử
+## 3. Danh Sách Công Cụ Phát Triển, API Và Dữ Liệu Thử Nghiệm
+
+### 3.1. Công cụ phát triển, quản lý mã nguồn, thiết kế và kiểm thử
 
 Đối chiếu Mục 1 (RBS Nhóm 3) và Mục 4.2 của [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md), toàn bộ bộ công cụ của dự án đều là **phần mềm mã nguồn mở hoặc gói miễn phí**, không phát sinh chi phí bản quyền:
 
@@ -102,15 +105,36 @@ flowchart LR
 | **5. Thiết kế hệ thống & Tài liệu** | Draw.io, Figma, Markdown, Microsoft Word / LaTeX, PowerPoint, OBS Studio | Free / Bản quyền SV | Vẽ sơ đồ kiến trúc, ERD, Wireframe (~15 màn hình), viết hồ sơ QLDA/báo cáo tổng kết (`baocao_doan.pdf`), Slide và quay Video Demo | BA, PM, QA, Dev 2 | `0 VNĐ` (Miễn phí) |
 | **6. Kiểm thử & Triển khai (QA / DevOps)** | Postman, Swagger UI (OpenAPI), `pytest`, Chrome DevTools, Script Python đo FAR/FRR, Nginx, Certbot (Let's Encrypt), Vercel, Ngrok | Open-source / Free Tier | Kiểm thử ~20 API và ~40 Test Cases chức năng/UI/sinh trắc, kiểm tra WebRTC/HTTPS/CORS, thống kê FAR/FRR và triển khai bản Demo | QA, Dev 1, Dev 2 | `0 VNĐ` (Miễn phí) |
 
+### 3.2. Hạn mức API, Request/Token và Tốc độ gọi (Rate Limits)
+
+| Loại API / Dịch vụ | Hạn mức Request / Token | Tốc độ gọi / Băng thông | Ghi chú kiểm soát & Chi phí |
+| :--- | :--- | :--- | :--- |
+| **API AI bên ngoài trả phí** *(LLM, Cloud Vision, Rekognition...)* | **Không sử dụng** (`0 request`, `0 token`) | N/A | Toàn bộ inference nhận dạng khuôn mặt chạy cục bộ bằng mô hình tiền huấn luyện (`0 VNĐ`, không phụ thuộc quota ngoài). |
+| **RESTful API nội bộ** *(FastAPI / Flask – `~20` endpoints)* | Không giới hạn token (tự vận hành trên Local/VPS) | Mục tiêu: AI inference CPU **`< 1 s/lượt`**, toàn luồng Kiosk **`< 3 s/lượt`** | Áp dụng rate-limit cơ bản phía ứng dụng (khuyến nghị `10–30 req/phút` cho `/auth/login`, `2–5 req/s` cho endpoint quét Kiosk) để chống spam (`R-05`). |
+| **Vercel / Netlify Free** *(Hosting Frontend)* | Gói Hobby Free (`0 đ`) | Băng thông **`< 100 GB/tháng`**, CDN tự động | Dư sức đáp ứng lưu lượng demo lớp học (~ vài chục người dùng). |
+| **Google Colab / Kaggle** *(Cloud GPU thử nghiệm)* | Miễn phí theo quota tuần/phiên của Google/Kaggle | Tối đa theo thời gian phiên cấp phát (GPU T4) | Chỉ dùng khi cần benchmark mô hình hàng loạt; không dùng làm server chạy production. |
+| **Ngrok Free & GitHub REST API** *(Tunnel & QLDA)* | Ngrok: giới hạn băng thông/kết nối gói Free; GitHub: `60 req/h` *(chưa xác thực)* / **`5.000 req/h`** *(có token)* | Đủ cho kiểm thử HTTPS cục bộ và đồng bộ Git/GitHub Projects | Chỉ dùng Ngrok làm tunnel dự phòng khi demo ngoài LAN mà không thuê VPS. |
+
+### 3.3. Dung lượng Dataset, Giấy phép hợp pháp (License) và Quyền riêng tư
+
+| Nguồn dữ liệu / Mô hình | Quy mô & Dung lượng | Giấy phép / Cơ sở pháp lý | Biện pháp bảo vệ dữ liệu & Quyền riêng tư |
+| :--- | :---: | :--- | :--- |
+| **Bộ mẫu sinh trắc nội bộ** *(Dữ liệu chính)* | `10–15` SV tình nguyện (**`~100–150 MB`**) | Thu thập tự nguyện nội bộ phục vụ học tập/NCKH có **xác nhận đồng thuận (Informed Consent)** từ người tham gia | **Không công khai ảnh thô**; chỉ lưu vector đặc trưng khuôn mặt & template vân tay đã mã hóa; xóa dữ liệu ảnh gốc sau khi hoàn tất nghiệm thu/bảo vệ (theo tinh thần **Nghị định 13/2023/NĐ-CP**). |
+| **Dữ liệu danh mục mẫu** *(Excel / CSV giả lập)* | File bảng tính (**`< 50 MB`**) | **100% tự tạo giả lập nội bộ**, không phát sinh vấn đề bản quyền | Không chứa thông tin định danh thật từ hệ thống tín chỉ nhà trường (đúng ranh giới Out-of-Scope). |
+| **Dataset công khai dự phòng** *(LFW – Labeled Faces in the Wild subset)* | Trích tập con nhỏ khi cần test bổ sung *(bản đầy đủ `~180 MB`)* | Sử dụng cho **mục đích nghiên cứu học thuật / phi thương mại** theo điều khoản công bố của bộ dữ liệu | Chỉ dùng bổ sung khi thiếu mẫu tình nguyện viên trực tiếp để đánh giá ngưỡng FAR/FRR; không tái phân phối thương mại. |
+| **Mô hình AI & Thư viện nền** *(`OpenCV`, `MediaPipe`, `FaceNet`, `InsightFace`)* | Trọng số pre-trained (`~100–350 MB` lưu cục bộ) | `OpenCV` / `MediaPipe`: **Apache 2.0**; mã nguồn `FaceNet`: **MIT**; một số trọng số tiền huấn luyện `InsightFace` (vd: `buffalo_l`): **chỉ phi thương mại (non-commercial research)** | Phù hợp hoàn toàn phạm vi đồ án NCKH học thuật; nếu mở rộng thương mại về sau cần thay thế model/trọng số có license thương mại tương ứng. |
+
 ---
 
 ## 4. Ước Lượng Chi Phí Hạ Tầng, Phần Mềm, Dịch Vụ Và Tài Nguyên Phi Nhân Sự
+
+> **Quy ước quy đổi tiền tệ nhất quán:** Toàn bộ dự toán trong hồ sơ được trình bày và tổng hợp thống nhất bằng đơn vị **`VNĐ`**. Với dịch vụ quốc tế niêm yết theo USD (ví dụ VPS), áp dụng tỷ giá tham chiếu cố định **`1 USD = 25.400 VNĐ`** tại thời điểm lập dự toán *(làm tròn lên theo bội số `10.000 VNĐ` để tạo biên an toàn nhỏ cho chênh lệch tỷ giá/phí thanh toán quốc tế)*.
 
 ### 4.1. Chi phí sử dụng hạ tầng (Server, Hosting, Tên miền, CSDL, Lưu trữ)
 
 | Mã HM | Hạng mục hạ tầng | Đơn vị | Số lượng | Đơn giá ước tính (VNĐ) | Thành tiền (VNĐ) | Cơ sở tính toán (Basis of Estimates) |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| **HT-01** | Thuê **VPS Demo** (`1–2 vCPU`, `2–4 GB RAM`, `20–40 GB SSD`) | Tháng | 2 | 150.000 | **300.000** | Tham khảo giá thuê VPS phổ thông cho sinh viên tại các nhà cung cấp (Vietnix, AZDIGI, Vultr, DigitalOcean gói `~5–6 USD/tháng ≈ 130.000–150.000 VNĐ/tháng`). Chỉ cần thuê **2 tháng cuối** (GĐ 3–4) cho tích hợp, kiểm thử E2E (`1.4.2`) và bảo vệ (`1.4.3`). |
+| **HT-01** | Thuê **VPS Demo** (`1–2 vCPU`, `2–4 GB RAM`, `20–40 GB SSD`) | Tháng | 2 | 150.000 | **300.000** | Tham khảo giá VPS phổ thông cho sinh viên (Vietnix, AZDIGI, Vultr, DigitalOcean): gói `5–6 USD/tháng` quy đổi theo tỷ giá `1 USD = 25.400 VNĐ` $\rightarrow$ `127.000–152.400 VNĐ/tháng` $\rightarrow$ chốt đơn giá dự toán **`150.000 VNĐ/tháng`**. Chỉ thuê **2 tháng cuối** (GĐ 3–4) cho tích hợp, kiểm thử E2E (`1.4.2`) và bảo vệ (`1.4.3`). |
 | **HT-02** | Hosting Frontend Web & Kiosk (Vercel / Netlify) | Tháng | 2 | 0 | **0** | Sử dụng gói `Hobby / Free Tier`, đủ cho quy mô lớp học thử nghiệm (`< 100 GB bandwidth/tháng`). |
 | **HT-03** | Tên miền (Subdomain) & Chứng chỉ SSL/TLS (Let's Encrypt) | Gói | 1 | 0 | **0** | Dùng subdomain miễn phí (`*.vercel.app` / DuckDNS) + chứng chỉ Let's Encrypt miễn phí để kích hoạt HTTPS cho WebRTC Camera. *(Nếu nhóm muốn mua tên miền riêng `.com/.vn` thì phát sinh thêm ~250.000–350.000 VNĐ/năm — không bắt buộc trong đồ án).* |
 | **HT-04** | Hệ quản trị CSDL (MySQL 8.0 / PostgreSQL 15) & Lưu trữ | Gói | 1 | 0 | **0** | Cài đặt bằng Docker container trực tiếp trên VPS (`HT-01`) và máy Local; dung lượng dữ liệu thử nghiệm chỉ `~100–150 MB`, không cần thuê Managed Database Cloud riêng. |
@@ -256,5 +280,3 @@ flowchart LR
   - Quỹ dự phòng được tách thành dòng riêng, **tuyệt đối không cộng gộp ngầm** vào đơn giá từng hạng mục.
   - Mọi đề xuất chi từ quỹ dự phòng phải do thành viên phụ trách nêu rõ nguyên nhân và mã rủi ro liên quan, **QA (`Ngọ Thị Thu Hà`)** thẩm định đối chiếu ngân sách và **PM (`Nguyễn Gia Tăng`)** phê duyệt trước khi chi.
   - Cập nhật công khai sổ thu–chi trực tiếp của nhóm trong buổi họp hàng tuần; phần quỹ dự phòng không sử dụng hết sau khi bảo vệ sẽ hoàn trả đều cho 5 thành viên.
-
---
