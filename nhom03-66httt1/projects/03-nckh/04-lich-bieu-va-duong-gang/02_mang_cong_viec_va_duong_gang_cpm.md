@@ -136,4 +136,41 @@ flowchart LR
 
 ## BƯỚC 5 — Kết Hợp PERT + CPM: Tính Xác Suất Hoàn Thành (`Z-score`)
 
-*(Chưa thực hiện — bổ sung ở Bước 5)*
+### 5.1. Phiếu quy đổi độ lệch chuẩn thời lượng (chỉ các gói trên Đường găng)
+
+Quy đổi $\sigma_E$ (giờ công từ TH3) sang $\sigma_D$ (ngày lịch) theo cùng quỹ giờ khả dụng/tuần: $\sigma_{D,i} = (\sigma_{E,i} / \text{Quỹ giờ khả dụng tuần}) \times 7$.
+
+> **Lưu ý về 2 Đường găng song song (`CP1` và `CP2`):** Do dự án có 2 nhánh găng cùng tổng thời lượng $D_{\text{CP}} = 54$ ngày, nhóm tính trên **Đường găng có độ bất định cao nhất là `CP2` (Nhánh AI & Kiosk phần cứng)** để đánh giá rủi ro trễ hạn bảo thủ nhất (và đối chiếu thêm `CP1`). Tuyệt đối **không** cộng phương sai của các gói ngoài đường găng (`1.1.2`, `1.2.3`, `1.2.4`, `1.3.5`, `1.3.6`).
+
+| Mã WBS (thuộc `CP2`) | `E` (h) | $\sigma_E$ (h) | Quỹ giờ/tuần (`h/w`) | $D_i$ (ngày) | $\sigma_{D,i}$ (ngày) | Phương sai $\sigma^2_{D,i}$ ($\text{ngày}^2$) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`1.1.1`** | 14.00 | 1.33 | 17.50 | 6 | 0.53 | 0.28 |
+| **`1.1.3`** | 13.00 | 2.33 | 14.00 | 7 | 1.16 | 1.35 |
+| **`1.2.1`** | 16.00 | 2.67 | 15.00 | 8 | 1.25 | 1.56 |
+| **`1.2.2`** | 12.00 | 1.33 | 10.50 | 8 | 0.89 | 0.79 |
+| **`1.3.2`** | 36.00 | 5.33 | 19.00 | 14 | **1.96** | **3.84** |
+| **`1.3.4`** | 31.00 | 3.67 | 19.00 | 12 | 1.35 | 1.82 |
+| **`1.4.1`** | 27.00 | 3.67 | 19.50 | 10 | 1.32 | 1.74 |
+| **`1.4.2`** | 21.00 | 3.00 | 22.50 | 7 | 0.93 | 0.86 |
+| **`1.4.3`** | 24.00 | 2.00 | 24.50 | 7 | 0.57 | 0.32 |
+| **Tổng trên `CP2`** | **194.00** | — | — | **$D_{\text{CP}} = 54$** *(có Lead/Lag/SS/FF)* | — | **$\sum \sigma^2_{D,i} = 12.58$** |
+
+*(Đối chiếu thêm trên `CP1` – Nhánh Backend & Web thay `1.3.2`, `1.3.4` bằng `1.3.1` ($\sigma^2_D = 1.93$) và `1.3.3` ($\sigma^2_D = 1.61$): $\sum \sigma^2_{D,i} = 10.46\text{ ngày}^2 \Rightarrow \sigma_{\text{CP1}} = 3.23\text{ ngày}$).*
+
+---
+
+### 5.2. Phiếu tính Z-score và kết luận khả thi tiến độ
+
+| Thông số thống kê | Biểu thức thay số của nhóm (trên `CP2`) | Kết quả |
+| :--- | :--- | :---: |
+| **Tổng thời lượng Đường găng ($D_{\text{CP}}$)** | $\sum D_i$ hiệu chỉnh theo PDM (`FS/SS/FF` và Lead/Lag trên `CP2`) | **`54` ngày** |
+| **Tổng phương sai trên Đường găng** | $0.28 + 1.35 + 1.56 + 0.79 + 3.84 + 1.82 + 1.74 + 0.86 + 0.32$ | **`12.58` $\text{ngày}^2$** |
+| **Độ lệch chuẩn Đường găng ($\sigma_{\text{CP}}$)** | $\sqrt{12.58}$ | **`3.55` ngày** |
+| **Hạn chót mục tiêu học phần ($T_{\text{mục tiêu}}$)** | Số ngày lịch từ Ngày 0 (`2026-11-30`) đến hết Tuần 8 (`2027-01-24`) | **`56` ngày** |
+| **Chỉ số chuẩn hóa $Z$** | $Z = \dfrac{56 - 54}{3.55} = \dfrac{2}{3.55}$ | **`0.56`** |
+| **Xác suất hoàn thành đúng hạn $P(X \le T)$** | Tra bảng phân phối chuẩn chuẩn hóa tại $Z = 0.56$ | **`71.36%`** |
+| **Kết luận hành động** | ☐ Đạt chuẩn ($P \ge 85\%$) &nbsp;&nbsp; ☑ **Cần nén tiến độ ở Bước 6** | **Cần nén tiến độ (`71.36% < 85%`)** |
+
+> **Điểm kiểm tra Bước 5:**
+> - Đã chỉ cộng phương sai $\sigma^2_{D,i}$ của đúng các gói nằm trên Đường găng (`CP2`), tuyệt đối không cộng phương sai của 5 gói ngoài đường găng (`1.1.2`, `1.2.3`, `1.2.4`, `1.3.5`, `1.3.6`).
+> - Mặc dù $D_{\text{CP}} = 54 < 56$ ngày, do độ bất định lớn ở gói `1.3.2` ($\sigma_D = 1.96$ ngày) nên xác suất đúng hạn mới đạt **`71.36%`** (`< 85%`). Nhóm **bắt buộc phải thực hiện nén tiến độ ở Bước 6** (trong tệp `03_bieu_do_gantt_va_toi_uu_tien_do.md`) để đưa xác suất lên ngưỡng an toàn $\ge 85\%$.
