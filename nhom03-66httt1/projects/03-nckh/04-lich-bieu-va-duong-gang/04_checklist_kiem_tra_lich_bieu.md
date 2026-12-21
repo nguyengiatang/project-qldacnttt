@@ -45,8 +45,8 @@
 
 | Họ và tên | GitHub username | Có `[task04]`? | Thông điệp commit chính | Commit SHA / Link |
 | :--- | :--- | :---: | :--- | :--- |
-| 1. Nguyễn Gia Tăng | `@nguyengiatang` | ☑ | | |
-| 2. Đinh Phúc Đông | `@dongphucdinh` | ☑ | | |
-| 3. Lê Thành Hiển | `@Hle272` | ☑ | | |
-| 4. Trần Đức Thiện | `@thien2451160828` | ☑ | | |
-| 5. Ngọ Thị Thu Hà | `@nthuha06` | ☑ | | |
+| 1. Nguyễn Gia Tăng | `@nguyengiatang` | ☑ | `docs(nhom03-66httt1): [task04] khoi tao cau truc thu muc lap lich bie...`<br>`docs(nhom03-66httt1): [task04] hoan thanh buoc 7 va 8` | `8387dad`<br>`8a73d14` |
+| 2. Đinh Phúc Đông | `@dongphucdinh` | ☑ | `docs(nhom03-66httt1): [task04] tinh toan CPM va ve so do mang PDM duo...` | `79f920c` |
+| 3. Lê Thành Hiển | `@Hle272` | ☑ | `docs(nhom03-66httt1): [task04] hoan thanh quy doi Effort-Duration va ...` | `895905c` |
+| 4. Trần Đức Thiện | `@thien2451160828` | ☑ | `docs(nhom03-66httt1): [task04] hoan thanh Buoc 5 tinh Z-score va Buoc...` | `b7c1d12` |
+| 5. Ngọ Thị Thu Hà | `@nthuha06` | ☑ | `docs(nhom03-66httt1): [task04] hoan thien checklist kiem tra lich bie...` | `a9fa08e` |
