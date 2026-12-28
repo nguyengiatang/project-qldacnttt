@@ -8,8 +8,7 @@
 - **Tài liệu đối chiếu:**
   - [02_tuyen_bo_pham_vi.md](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md)
   - [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md)
-  - [03_danh_gia_va_can_bang_nguon_luc.md](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md)
-  - [H2_anh_xa_pham_vi_github_projects.md](../../../docs/02_ke_hoach/H2_anh_xa_pham_vi_github_projects.md)
+
 
 ---
 

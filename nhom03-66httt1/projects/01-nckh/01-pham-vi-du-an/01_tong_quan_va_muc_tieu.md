@@ -8,9 +8,9 @@
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Tài liệu tham chiếu:**
   - [danhsachnhom.md](../../../danhsachnhom.md)
-  - [project_charter.md](../../../docs/01_project_charter/project_charter.md)
-  - [pham_vi_va_dau_viec.md](../../../docs/01_project_charter/pham_vi_va_dau_viec.md)
   - [02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md)
+  - [03_wbs_phan_ra_cong_viec.md](./03_wbs_phan_ra_cong_viec.md)
+  - [04_raci_va_kiem_soat_pham_vi.md](./04_raci_va_kiem_soat_pham_vi.md)
 
 ### Thành phần nhân sự dự án
 
@@ -51,11 +51,11 @@ Nhóm xây dựng **Hệ thống quản lý điểm danh sinh viên bằng khuô
 
 | Mã mục tiêu | Hạng mục mục tiêu | Mô tả cụ thể & Tiêu chí đánh giá | Tham chiếu WBS |
 | :---: | :--- | :--- | :---: |
-| **OBJ-01** | **Đăng ký & lưu trữ sinh trắc học (Enrollment)** | Cho phép thu nhận nhiều góc khuôn mặt và mẫu vân tay gắn với MSSV; chỉ lưu vector đặc trưng khuôn mặt và mẫu vân tay đã mã hóa, không lưu dữ liệu nhạy cảm thô thiếu bảo vệ. | `T2.2`, `T3.4`, `T4.4` |
-| **OBJ-02** | **Điểm danh xác thực kép tại Kiosk** | Hoàn thiện luồng quét khuôn mặt kết hợp cảm biến vân tay trên trạm Kiosk, hiển thị kết quả phản hồi tức thì (Họ tên, MSSV, Thời gian, Trạng thái). | `T3.1`–`T3.5`, `T4.7` |
-| **OBJ-03** | **Chống giả mạo & đo lường chất lượng AI** | Tích hợp Liveness Detection cơ bản hạn chế dùng ảnh tĩnh; thực hiện đo lường tỷ lệ nhận dạng sai/từ chối sai (**FAR/FRR**) và thời gian phản hồi trên tập mẫu thử. | `T3.6`, `T5.3` |
-| **OBJ-04** | **Quản trị & vận hành nghiệp vụ Web** | Đáp ứng đầy đủ chức năng Must-have cho 3 vai trò (Admin, Giảng viên, Sinh viên) với xác thực JWT và phân quyền chặt chẽ (RBAC); hỗ trợ Import Excel danh mục và Export báo cáo Excel/PDF. | `T4.1`–`T4.6` |
-| **OBJ-05** | **Kiểm thử End-to-End & bàn giao hoàn chỉnh** | Hoàn thành kiểm thử tích hợp luồng khép kín từ nhập liệu $\rightarrow$ Enrollment $\rightarrow$ Điểm danh Kiosk $\rightarrow$ Xuất báo cáo; bàn giao đầy đủ hồ sơ trong `docs/` và `projects/03-nckh/01-pham-vi-du-an/`, mã nguồn trong `src/`, cùng báo cáo `docs/baocao_doan.pdf` và Slide bảo vệ. | `T5.1`–`T6.2` |
+| **OBJ-01** | **Đăng ký & lưu trữ sinh trắc học (Enrollment)** | Cho phép thu nhận nhiều góc khuôn mặt và mẫu vân tay gắn với MSSV; chỉ lưu vector đặc trưng khuôn mặt và mẫu vân tay đã mã hóa, không lưu dữ liệu nhạy cảm thô thiếu bảo vệ. | `1.2.2`, `1.3.2`, `1.3.4` |
+| **OBJ-02** | **Điểm danh xác thực kép tại Kiosk** | Hoàn thiện luồng quét khuôn mặt kết hợp cảm biến vân tay trên trạm Kiosk, hiển thị kết quả phản hồi tức thì (Họ tên, MSSV, Thời gian, Trạng thái). | `1.1.3`, `1.2.4`, `1.3.2`, `1.3.4` |
+| **OBJ-03** | **Chống giả mạo & đo lường chất lượng AI** | Tích hợp Liveness Detection cơ bản hạn chế dùng ảnh tĩnh; thực hiện đo lường tỷ lệ nhận dạng sai/từ chối sai (**FAR/FRR**) và thời gian phản hồi trên tập mẫu thử. | `1.3.5`, `1.4.1` |
+| **OBJ-04** | **Quản trị & vận hành nghiệp vụ Web** | Đáp ứng đầy đủ chức năng Must-have cho 3 vai trò (Admin, Giảng viên, Sinh viên) với xác thực JWT và phân quyền chặt chẽ (RBAC); hỗ trợ Import Excel danh mục và Export báo cáo Excel/PDF. | `1.2.1`, `1.2.3`, `1.3.1`, `1.3.3`, `1.3.4`, `1.3.6` |
+| **OBJ-05** | **Kiểm thử End-to-End & bàn giao hoàn chỉnh** | Hoàn thành kiểm thử tích hợp luồng khép kín từ nhập liệu $\rightarrow$ Enrollment $\rightarrow$ Điểm danh Kiosk $\rightarrow$ Xuất báo cáo; bàn giao đầy đủ hồ sơ trong `docs/` và `projects/01-nckh/01-pham-vi-du-an/`, mã nguồn trong `src/`, cùng báo cáo `docs/baocao_doan.pdf` và Slide bảo vệ. | `1.1.1`, `1.1.2`, `1.4.1`–`1.4.3` |
 
 ---
 
@@ -88,42 +88,37 @@ Hệ thống được thiết kế theo mô hình **Client-Server kết hợp Tr
 
 ## 6. Lộ Trình Thực Hiện Và Sản Phẩm Bàn Giao (Deliverables)
 
-Dựa trên danh sách đầu việc ([pham_vi_va_dau_viec.md](../../../docs/01_project_charter/pham_vi_va_dau_viec.md)) và hệ thống thư mục đã khởi tạo của nhóm `nhom03-66httt1`, dự án được triển khai qua 6 giai đoạn với các sản phẩm bàn giao tương ứng như sau:
+Dựa trên cấu trúc phân rã công việc WBS 3 cấp ([03_wbs_phan_ra_cong_viec.md](./03_wbs_phan_ra_cong_viec.md)) và tuyên bố phạm vi ([02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md)), dự án được triển khai qua **4 giai đoạn (16 gói WBS Cấp 3: `1.1.1`–`1.4.3`)** với các sản phẩm bàn giao tương ứng như sau:
 
-| Giai đoạn | Tên giai đoạn | Các công việc trọng tâm | Sản phẩm bàn giao (Deliverables) gắn với cấu trúc dự án |
+| Giai đoạn (WBS Cấp 2) | Tên giai đoạn | Các gói công việc trọng tâm (WBS Cấp 3) | Sản phẩm bàn giao (Deliverables) gắn với cấu trúc dự án |
 | :---: | :--- | :--- | :--- |
-| **GĐ 1** | **Khởi tạo & Tài liệu QLDA** | Lập Project Charter, phân tích phạm vi/SRS, WBS & kế hoạch tiến độ, RACI, ước lượng chi phí, Risk Register (`T1.1`–`T1.4`). | - `danhsachnhom.md`<br>- `docs/01_project_charter/project_charter.md`<br>- `docs/01_project_charter/pham_vi_va_dau_viec.md`<br>- Hồ sơ nhiệm vụ 01 tại `projects/03-nckh/01-pham-vi-du-an/`: `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, `tai_lieu_nckh_goc/Phan-tich-du-an-QLDA-LLM-RAG.md`<br>- Kế hoạch tiến độ & tài liệu rủi ro, chi phí tại `docs/02_ke_hoach/`, `docs/03_giam_sat_rui_ro/` |
-| **GĐ 2** | **Thiết kế Hệ thống & CSDL** | Kiến trúc Client-Server + Kiosk, thiết kế ERD & SQL, Wireframe/Mockup UI, đặc tả RESTful API (`T2.1`–`T2.4`). | - Tài liệu thiết kế kiến trúc, Wireframe & đặc tả API (lưu trong `docs/`)<br>- Script CSDL ban đầu tại `src/database/` |
-| **GĐ 3** | **Core AI & Phần cứng sinh trắc** | Phát hiện & trích xuất vector khuôn mặt, so khớp ngưỡng, tích hợp cảm biến vân tay, luồng Enrollment & điểm danh Kiosk, Liveness Detection (`T3.1`–`T3.6`). | - Mã nguồn module AI nhận dạng khuôn mặt và tích hợp cảm biến vân tay tại `src/backend/` |
-| **GĐ 4** | **Phát triển Backend & Frontend** | Backend JWT/RBAC, CRUD danh mục + Import Excel, API phiên điểm danh & Export báo cáo; Frontend Admin, Giảng viên, Sinh viên, Kiosk; chức năng gửi đơn xin nghỉ *(Could-have)* (`T4.1`–`T4.8`). | - Mã nguồn Backend API tại `src/backend/`<br>- Mã nguồn giao diện Web & Kiosk tại `src/frontend/`<br>- Lược đồ & dữ liệu CSDL tại `src/database/` |
-| **GĐ 5** | **Kiểm thử & Đảm bảo chất lượng** | Lập Test Plan/Test Case (UI, API, điều kiện ánh sáng/góc nghiêng/tay ướt-khô), kiểm thử E2E, đo FAR/FRR & tốc độ phản hồi, sửa lỗi (`T5.1`–`T5.4`). | - Test Plan, Test Case, Test Report và báo cáo đo lường AI (lưu trong `docs/03_giam_sat_rui_ro/` hoặc thư mục kiểm thử tương ứng)<br>- Bản sửa lỗi hoàn thiện trên `src/` |
-| **GĐ 6** | **Triển khai & Tổng kết báo cáo** | Đóng gói môi trường chạy Demo, viết hướng dẫn cài đặt, quay video Demo, hoàn thiện báo cáo tổng kết và Slide bảo vệ, tạo Pull Request nộp bài (`T6.1`–`T6.2`). | - Cập nhật hướng dẫn cài đặt & chạy Demo trong `danhsachnhom.md` (Mục 4)<br>- Báo cáo tổng kết `docs/baocao_doan.pdf`, Slide bảo vệ & Video Demo<br>- Pull Request từ nhánh `nhom03-66httt1` về `main` |
+| **GĐ 1 (`1.1`)** | **Khởi tạo dự án & xác lập phạm vi** | Lập hồ sơ khởi tạo, tuyên bố phạm vi, WBS, kế hoạch tiến độ, RACI, ước lượng chi phí, sổ rủi ro; thiết lập môi trường Local Dev & chuẩn bị thiết bị phần cứng (`1.1.1`–`1.1.3`). | - `danhsachnhom.md`<br>- Hồ sơ nhiệm vụ 01 tại `projects/01-nckh/01-pham-vi-du-an/`: `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`<br>- Môi trường Local Dev & kiểm tra kết nối Webcam/cảm biến vân tay |
+| **GĐ 2 (`1.2`)** | **Thiết kế kiến trúc, CSDL & giao diện** | Kiến trúc Client–Server + Edge, đặc tả RESTful API/JWT/RBAC & mã hóa sinh trắc; thiết kế CSDL MySQL/PostgreSQL; Wireframe & luồng giao diện Web (SV, GV, Admin) và Trạm Kiosk (`1.2.1`–`1.2.4`). | - Tài liệu kiến trúc hệ thống, đặc tả API & chuẩn bảo mật<br>- Sơ đồ ERD & script khởi tạo CSDL tại `src/database/`<br>- Bộ Wireframe & tài liệu luồng giao diện SV/GV và Admin/Kiosk |
+| **GĐ 3 (`1.3`)** | **Xây dựng Core AI, phần cứng & triển khai MVP** | Backend JWT/RBAC + danh mục/Import Excel; module AI nhận dạng khuôn mặt, tích hợp Webcam/cảm biến vân tay & Enrollment; Frontend SV/GV, Admin & Kiosk xác thực kép; tùy chọn Liveness Detection/Real-time/FAR-FRR (`Should-have`) và gửi đơn xin nghỉ (`Could-have`) (`1.3.1`–`1.3.6`). | - Mã nguồn Backend API, Core AI & giao tiếp phần cứng tại `src/backend/`<br>- Mã nguồn giao diện Web & Trạm Kiosk tại `src/frontend/`<br>- Lược đồ & dữ liệu CSDL tại `src/database/` |
+| **GĐ 4 (`1.4`)** | **Kiểm thử, triển khai & bàn giao** | Lập Test Plan/Test Case, kiểm thử chức năng/API/UI/sinh trắc & sửa lỗi; kiểm thử E2E & triển khai môi trường Demo/VPS/Cloud (HTTPS, CORS); hoàn thiện hướng dẫn Demo, báo cáo tổng kết, Slide, Video Demo & Pull Request nộp bài (`1.4.1`–`1.4.3`). | - Test Plan, Test Case, Test Report & biên bản kiểm thử E2E<br>- Hệ thống chạy trên môi trường Demo (HTTPS, CORS)<br>- Cập nhật `danhsachnhom.md`, báo cáo `docs/baocao_doan.pdf`, Slide bảo vệ, Video Demo & PR nhánh `nhom03-66httt1` |
 
 ### 6.1. Đối chiếu danh mục tệp bàn giao hiện có trong thư mục `nhom03-66httt1/`
 
 ```text
 nhom03-66httt1/
 ├── danhsachnhom.md                                      # Thông tin nhóm, vai trò & hướng dẫn cài đặt
-├── docs/
+├── docs/                                                # Thư mục lưu báo cáo tổng kết đồ án (GĐ 4)
 │   ├── 01_project_charter/
-│   │   ├── project_charter.md                           # Tôn chỉ dự án (Charter)
-│   │   └── pham_vi_va_dau_viec.md                       # Phân tích phạm vi & danh sách đầu việc (T1.1–T6.2)
-│   ├── 02_ke_hoach/                                     # Dự kiến lưu WBS, kế hoạch tiến độ (Gantt), chi phí, nhân lực
-│   ├── 03_giam_sat_rui_ro/                              # Dự kiến lưu Risk Register, biên bản họp, báo cáo tiến độ
-│   └── baocao_doan.pdf                                  # (GĐ 6) Báo cáo tổng kết đồ án
+│   ├── 02_ke_hoach/
+│   └── 03_giam_sat_rui_ro/
 ├── projects/
-│   └── 03-nckh/
+│   └── 01-nckh/
 │       └── 01-pham-vi-du-an/                            # Hồ sơ nộp Nhiệm vụ 01 (Phạm vi dự án)
 │           ├── 01_tong_quan_va_muc_tieu.md              # Tài liệu này
 │           ├── 02_tuyen_bo_pham_vi.md                   # Tuyên bố phạm vi dự án
-│           ├── 03_wbs_phan_ra_cong_viec.md              # Chi tiết WBS phân rã công việc
-│           ├── 04_raci_va_kiem_soat_pham_vi.md          # Ma trận RACI và quy trình kiểm soát phạm vi
+│           ├── 03_wbs_phan_ra_cong_viec.md              # Chi tiết WBS phân rã công việc (4 GĐ, 16 gói)
+│           ├── 04_raci_va_kiem_soat_pham_vi.md          # Ma trận RACI (16 gói WBS) và kiểm soát phạm vi
 │           └── tai_lieu_nckh_goc/
 │               └── Phan-tich-du-an-QLDA-LLM-RAG.md      # Tài liệu tham khảo / phân tích gốc
 └── src/
-    ├── backend/                                         # (GĐ 3–4) Mã nguồn Backend API & Core AI
-    ├── frontend/                                        # (GĐ 4) Mã nguồn Web Portal & giao diện Kiosk
-    └── database/                                        # (GĐ 2, 4) Script SQL / ERD cơ sở dữ liệu
+    ├── backend/                                         # (GĐ 3) Mã nguồn Backend API & Core AI
+    ├── frontend/                                        # (GĐ 3) Mã nguồn Web Portal & giao diện Kiosk
+    └── database/                                        # (GĐ 2, 3) Script SQL / ERD cơ sở dữ liệu
 ```
 
 ---

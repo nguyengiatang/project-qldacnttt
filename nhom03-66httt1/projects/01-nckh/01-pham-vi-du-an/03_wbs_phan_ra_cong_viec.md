@@ -16,7 +16,7 @@
 * **Phân tách rõ phần tùy chọn / mở rộng:** Các hạng mục gắn nhãn **[Tùy chọn]** được chỉ rõ để đối chiếu linh hoạt với mức ưu tiên **Should-have**, **Could-have** hoặc phạm vi triển khai MVP/mở rộng theo `02_tuyen_bo_pham_vi.md`.
 
 ### 1.2. Phạm vi WBS
-Phạm vi WBS bao gồm toàn bộ các đầu việc thuộc 3 nhánh chính trong `02_tuyen_bo_pham_vi.md` và 6 giai đoạn trong `01_tong_quan_va_muc_tieu.md`:
+Phạm vi WBS bao gồm toàn bộ các đầu việc thuộc 3 nhánh chính trong `02_tuyen_bo_pham_vi.md` và 4 giai đoạn trong `01_tong_quan_va_muc_tieu.md`:
 * **Công nghệ, AI & Phần cứng:** Frontend (Web quản lý cho Admin/Giáo vụ, Giảng viên, Sinh viên & giao diện Kiosk), Backend & RESTful API (kèm WebSocket/SSE cho Real-time), CSDL quan hệ (MySQL / PostgreSQL), AI nhận dạng khuôn mặt (OpenCV + InsightFace/FaceNet/`face_recognition` + Liveness Detection cơ bản), Phần cứng trạm Kiosk (Webcam HD 720p/1080p, cảm biến vân tay AS608/R307 hoặc ZKTeco/DigitalPersona, thiết bị điều khiển Edge qua USB/Serial/LAN/Wi-Fi), Bảo mật (JWT Access/Refresh Token, RBAC, mã hóa vector/mẫu sinh trắc, Bcrypt/Argon2).
 * **Hạ tầng & Triển khai:** Kiến trúc Client–Server + Edge (Kiosk), môi trường Local Dev (Python/Node.js, MySQL/PostgreSQL/Docker Compose, kết nối thiết bị USB/COM), triển khai VPS/Cloud, HTTPS (SSL/TLS) cho WebRTC/Camera và cấu hình CORS.
 * **Giao diện & Chức năng theo vai trò:**

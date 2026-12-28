@@ -5,9 +5,9 @@
 - **Lớp học phần:** Quản Lý Dự Án Công Nghệ Thông Tin (`66HTTT1`)
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Tài liệu tham chiếu:**
-  - [02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md)
   - [01_tong_quan_va_muc_tieu.md](./01_tong_quan_va_muc_tieu.md)
-  - [pham_vi_va_dau_viec.md](../../../docs/01_project_charter/pham_vi_va_dau_viec.md)
+  - [02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md)
+  - [03_wbs_phan_ra_cong_viec.md](./03_wbs_phan_ra_cong_viec.md)
   - [danhsachnhom.md](../../../danhsachnhom.md)
 
 ---
@@ -37,64 +37,48 @@
 
 ---
 
-## 2. Ma Trận Phân Công RACI Theo Phạm Vi Dự Án
+## 2. Ma Trận Phân Công RACI Theo 16 Gói WBS Cấp 3
 
-Ma trận dưới đây ánh xạ trực tiếp toàn bộ phạm vi trong [02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md) (theo 3 nhánh hạng mục) cùng các đầu việc quản trị, kiểm thử và bàn giao (`T1.1`–`T6.2`).
+Ma trận dưới đây ánh xạ trực tiếp **1-1 toàn bộ 16 gói công việc WBS Cấp 3 (`1.1.1`–`1.4.3`)** trong [03_wbs_phan_ra_cong_viec.md](./03_wbs_phan_ra_cong_viec.md) (bao trùm đủ 3 nhánh phạm vi của [02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md)). Mỗi gói có **duy nhất 01 vai trò `A` (hoặc `A/R`)** và **ít nhất 01 vai trò `R`**.
 
-### 2.1. Nhóm hạng mục Khởi tạo, Quản trị Phạm vi & Thiết kế tổng thể
+### 2.1. Giai đoạn `1.1` – Khởi tạo dự án và xác lập phạm vi
 
-| Mã | Hạng mục / Đầu việc | Tham chiếu WBS | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
+| Mã WBS | Gói công việc (WBS Cấp 3) | Nhóm phạm vi / MoSCoW | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **QL-01** | Lập Project Charter, thiết lập repo & quy trình làm việc nhóm | `T1.1` | **A/R** | C | C | C | C | I |
-| **QL-02** | Xây dựng Tuyên bố phạm vi (In/Out-of-scope, MoSCoW) & Đặc tả SRS | `T1.2` | **A** | **R** | C | C | C | C |
-| **QL-03** | Phân rã WBS, lập kế hoạch tiến độ (Gantt) & Ma trận RACI | `T1.3` | **A** | **R** | C | C | C | I |
-| **QL-04** | Lập Sổ đăng ký rủi ro (Risk Register) & Ước lượng chi phí thiết bị | `T1.4` | **A** | C | C | C | **R** | I |
-| **QL-05** | Thiết kế kiến trúc tổng thể (Client–Server + Edge Kiosk) & Wireframe UI | `T2.1`, `T2.3` | **A** | **R** | C | C | I | I |
+| **`1.1.1`** | Lập hồ sơ khởi tạo, tuyên bố phạm vi, phân tích nghiệp vụ và chốt baseline | Must-have | **A/R** | **R** | C | C | C | C |
+| **`1.1.2`** | Lập WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro | Must-have | **A/R** | **R** | C | C | **R** | I |
+| **`1.1.3`** | Thiết lập môi trường Local Dev (Python/Node.js, MySQL/PostgreSQL, Git) và chuẩn bị thiết bị phần cứng (Webcam, cảm biến vân tay, Edge) | Must-have | **A** | I | **R** | **R** | C | I |
 
-### 2.2. Nhánh 1: Công Nghệ, AI & Phần Cứng (Mục 2.1 – `02_tuyen_bo_pham_vi.md`)
+### 2.2. Giai đoạn `1.2` – Thiết kế kiến trúc, cơ sở dữ liệu và giao diện
 
-| Mã | Hạng mục phạm vi (theo Tài liệu Phạm vi) | Tham chiếu WBS | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
+| Mã WBS | Gói công việc (WBS Cấp 3) | Nhóm phạm vi / MoSCoW | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1.1** | **Frontend: Web / App quản lý** (React/Next.js hoặc Flutter Web; luồng WebRTC/video, cập nhật bảng điểm danh trực tiếp) | `T4.4`–`T4.7` | **A** | C | C | **R** | C | I |
-| **1.2** | **Backend & RESTful API** (FastAPI/Flask hoặc Node.js + AI Service; API Auth, Danh mục, Enrollment, Điểm danh, WebSocket/SSE, Export Excel/PDF) | `T2.4`, `T4.1`–`T4.3` | **A** | C | **R** | C | C | I |
-| **1.3** | **Cơ sở dữ liệu (MySQL / PostgreSQL)** (Thiết kế ERD, chuẩn hóa bảng `Users`, `Students`, `Biometrics`, `AttendanceRecords`..., script SQL & tối ưu truy vấn) | `T2.2` | **A** | C | **R** | I | I | I |
-| **1.4a** | **AI: Phát hiện, trích xuất & so khớp khuôn mặt** (OpenCV + InsightFace/FaceNet/`face_recognition`, tinh chỉnh Threshold) | `T3.1`, `T3.2` | **A** | I | **R** | C | C | I |
-| **1.4b** | **AI mở rộng (Should-have): Chống giả mạo cơ bản (Liveness Detection)** (Nhận diện nháy mắt/chuyển động chống ảnh tĩnh) | `T3.6` | **A** | C | **R** | C | C | I |
-| **1.5a** | **Phần cứng: Kết nối Webcam & Cảm biến vân tay** (Webcam HD 30fps, module AS608/R307 hoặc máy quét USB ZKTeco/DigitalPersona, Edge Device/Laptop/Pi) | `T3.3` | **A** | I | C | **R** | C | I |
-| **1.5b** | **Đồng bộ quy trình sinh trắc kép tại Kiosk** (Luồng Enrollment đa góc mặt + vân tay; luồng điểm danh xác thực 2 lớp & xử lý lỗi thiết bị) | `T3.4`, `T3.5` | **A** | C | **R** | **R** | C | I |
-| **1.6** | **Bảo mật: JWT & Mã hóa sinh trắc** (Access/Refresh Token, RBAC, Bcrypt/Argon2 cho mật khẩu, mã hóa vector/template sinh trắc) | `T4.1` | **A** | C | **R** | C | C | I |
+| **`1.2.1`** | Thiết kế kiến trúc Client–Server + Edge (Kiosk) và đặc tả RESTful API, JWT/RBAC, chuẩn mã hóa sinh trắc | Must-have | **A** | **R** | **R** | C | I | I |
+| **`1.2.2`** | Thiết kế CSDL quan hệ (MySQL / PostgreSQL) cho danh mục, phiên/nhật ký điểm danh và đặc trưng sinh trắc học | Must-have | **A** | C | **R** | C | I | I |
+| **`1.2.3`** | Thiết kế luồng & giao diện Web cho Sinh viên và Giảng viên | Must-have | **A** | **R** | C | **R** | C | I |
+| **`1.2.4`** | Thiết kế luồng & giao diện Admin / Giáo vụ và Trạm điểm danh Kiosk | Must-have | **A** | **R** | C | **R** | C | I |
 
-### 2.3. Nhánh 2: Hạ Tầng & Triển Khai (Mục 2.2 – `02_tuyen_bo_pham_vi.md`)
+### 2.3. Giai đoạn `1.3` – Xây dựng Core AI, phần cứng và triển khai MVP
 
-| Mã | Hạng mục phạm vi (theo Tài liệu Phạm vi) | Tham chiếu WBS | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
+| Mã WBS | Gói công việc (WBS Cấp 3) | Nhóm phạm vi / MoSCoW | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **2.1** | **Kiến trúc Client–Server + Edge** (Tách bạch luồng Edge Kiosk thu nhận phần cứng và Server trung tâm xử lý/lưu trữ) | `T2.1` | **A** | C | **R** | **R** | I | I |
-| **2.2** | **Môi trường phát triển (Local Dev)** (Chuẩn hóa Python/Node.js SDK, MySQL/PostgreSQL hoặc Docker Compose, kết nối USB/COM cục bộ) | `T2.2`, `T6.1` | **A** | I | **R** | **R** | C | I |
-| **2.3** | **Triển khai Demo (VPS/Cloud, HTTPS, CORS)** (Deploy Frontend lên Vercel/Netlify/Nginx, Backend/DB lên VPS; cấu hình SSL/TLS cho WebRTC & CORS) | `T6.1` | **A** | I | **R** | C | C | I |
+| **`1.3.1`** | Xây dựng Backend, xác thực JWT/RBAC, kết nối CSDL và API quản lý danh mục + Import Excel | Must-have | **A** | C | **R** | C | C | I |
+| **`1.3.2`** | Phát triển module AI nhận dạng khuôn mặt, tích hợp Webcam/cảm biến vân tay và luồng Enrollment | Must-have | **A** | C | **R** | **R** | C | I |
+| **`1.3.3`** | Xây dựng giao diện & chức năng Web cho Sinh viên (lịch học, chuyên cần) và Giảng viên (mở/đóng phiên, điểm danh bù, xuất báo cáo Excel/PDF) | Must-have | **A** | C | C | **R** | C | I |
+| **`1.3.4`** | Xây dựng giao diện Admin/Giáo vụ (tài khoản, lớp HP/lịch học, Enrollment, thiết bị Kiosk) và giao diện Kiosk xác thực kép | Must-have | **A** | C | **R** | **R** | C | I |
+| **`1.3.5`** | Tích hợp Liveness Detection cơ bản, theo dõi điểm danh Real-time và đo lường chất lượng AI (FAR/FRR) | Should-have | **A** | C | **R** | C | **R** | I |
+| **`1.3.6`** | Phát triển chức năng sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến | Could-have | **A** | C | **R** | **R** | C | I |
 
-### 2.4. Nhánh 3: Giao Diện & Chức Năng Theo Vai Trò (Mục 2.3 – `02_tuyen_bo_pham_vi.md`)
+### 2.4. Giai đoạn `1.4` – Kiểm thử, triển khai và bàn giao
 
-| Mã | Vai trò & Chức năng phạm vi | Tham chiếu WBS | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
+| Mã WBS | Gói công việc (WBS Cấp 3) | Nhóm phạm vi / MoSCoW | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **3.1a** | **Sinh viên (Must-have):** Đăng nhập, đổi mật khẩu, xem lịch học/lớp HP, lịch sử & % chuyên cần | `T4.6` | **A** | C | C | **R** | C | I |
-| **3.1b** | **Sinh viên (Could-have):** Gửi đơn xin nghỉ phép / phản hồi sai sót điểm danh trực tuyến | `T4.8` | **A** | C | **R** | **R** | C | I |
-| **3.2** | **Giảng viên:** Mở/đóng phiên điểm danh, theo dõi Real-time, điểm danh bù/ngoại lệ, thống kê & xuất báo cáo Excel/PDF | `T4.3`, `T4.5` | **A** | C | **R** | **R** | C | I |
-| **3.3** | **Admin / Giáo vụ:** Quản lý SV/GV & RBAC; quản lý môn/lớp HP/TKB (Import Excel); Enrollment mẫu mặt + vân tay; quản lý thiết bị Kiosk | `T4.2`, `T4.4` | **A** | C | **R** | **R** | C | I |
-| **3.4** | **Trạm điểm danh (Kiosk):** Quét khuôn mặt (Camera), quét vân tay (Cảm biến), hiển thị kết quả tức thì (Họ tên, MSSV, trạng thái, âm thanh) | `T3.5`, `T4.7` | **A** | C | **R** | **R** | C | I |
-
-### 2.5. Nhóm hạng mục Kiểm thử, Nghiệm thu & Bàn giao
-
-| Mã | Hạng mục / Đầu việc | Tham chiếu WBS | PM | BA | Dev 1 | Dev 2 | QA | GVHD |
-| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **KT-01** | Lập Test Plan & Test Case (chức năng RBAC, Import/Export, điều kiện ánh sáng, góc nghiêng, tay ướt/khô) | `T5.1` | **A** | C | C | C | **R** | I |
-| **KT-02** | Kiểm thử tích hợp End-to-End (Import $\rightarrow$ Enrollment $\rightarrow$ Điểm danh Kiosk $\rightarrow$ Xuất báo cáo) | `T5.2` | **A** | C | C | C | **R** | I |
-| **KT-03** | Đánh giá độ chính xác & hiệu năng AI (đo tỷ lệ FAR/FRR, thời gian phản hồi trên tập mẫu thử) | `T5.3` | **A** | I | C | C | **R** | I |
-| **KT-04** | Sửa lỗi (Bug fixing) & tối ưu ngưỡng nhận dạng, hiệu năng hệ thống | `T5.4` | **A** | I | **R** | **R** | C | I |
-| **BG-01** | Hoàn thiện tài liệu hướng dẫn cài đặt (`danhsachnhom.md`), quay Video Demo & đóng gói mã nguồn | `T6.1`, `T6.2` | **A** | C | **R** | **R** | C | I |
-| **BG-02** | Tổng hợp Báo cáo đồ án (`docs/baocao_doan.pdf`), Slide bảo vệ & tạo Pull Request nộp bài | `T6.2` | **A/R** | **R** | C | C | **R** | C |
+| **`1.4.1`** | Xây dựng Test Plan/Test Case, kiểm thử chức năng/API/UI/nhận diện sinh trắc (ánh sáng, góc nghiêng, tay ướt/khô) và sửa lỗi | Must-have | **A** | C | **R** | **R** | **R** | I |
+| **`1.4.2`** | Kiểm thử tích hợp End-to-End và triển khai hệ thống lên môi trường chạy thử/VPS/Cloud (cấu hình HTTPS, CORS, kết nối Kiosk) | Must-have | **A/R** | I | **R** | **R** | **R** | I |
+| **`1.4.3`** | Hoàn thiện hướng dẫn cài đặt/chạy Demo, báo cáo tổng kết (`docs/baocao_doan.pdf`), Slide bảo vệ, Video Demo và Pull Request nộp bài | Must-have | **A/R** | **R** | C | **R** | **R** | C |
 
 > [!NOTE]
-> Đối với các đầu việc có hai thành viên cùng giữ vai trò `R` (như **1.5b**, **3.1b**, **3.2**, **3.3**, **3.4**), ranh giới thực thi được tách rõ: **Dev 1** chịu trách nhiệm API Backend, xử lý AI và lưu trữ CSDL; **Dev 2** chịu trách nhiệm giao diện Frontend/Kiosk và giao tiếp phần cứng cảm biến vân tay.
+> Đối với các gói công việc có nhiều thành viên cùng giữ vai trò `R` (như **`1.1.3`**, **`1.3.2`**, **`1.3.4`**, **`1.3.6`**, **`1.4.1`**, **`1.4.2`**), ranh giới thực thi được tách rõ: **Dev 1** phụ trách Backend API, AI nhận dạng, CSDL và cấu hình Server/HTTPS; **Dev 2** phụ trách Frontend Web/Kiosk và tích hợp phần cứng cảm biến vân tay; **QA** phụ trách lập Test Plan/Test Case, đo FAR/FRR và xác nhận nghiệm thu; **BA** phụ trách nghiệp vụ & Wireframe UI; **PM** điều phối và chịu trách nhiệm phê duyệt cuối cùng (`A`).
 
 ---
 
@@ -107,7 +91,7 @@ Kiểm soát phạm vi nhằm đảm bảo dự án hoàn thành đúng các ch�
 Đường cơ sở phạm vi của dự án `nhom03-66httt1` gồm 4 thành phần đã được chốt:
 1. [01_tong_quan_va_muc_tieu.md](./01_tong_quan_va_muc_tieu.md) – Mục tiêu `OBJ-01` đến `OBJ-05` và danh mục bàn giao.
 2. [02_tuyen_bo_pham_vi.md](./02_tuyen_bo_pham_vi.md) – Phạm vi **In-scope / Out-of-scope**, 3 nhánh hạng mục chi tiết và bảng ưu tiên **MoSCoW**.
-3. [03_wbs_phan_ra_cong_viec.md](./03_wbs_phan_ra_cong_viec.md) – Cấu trúc phân rã công việc gắn với danh sách đầu việc `T1.1`–`T6.2`.
+3. [03_wbs_phan_ra_cong_viec.md](./03_wbs_phan_ra_cong_viec.md) – Cấu trúc phân rã công việc WBS 3 cấp gồm 4 giai đoạn và 16 gói công việc (`1.1.1`–`1.4.3`).
 4. **Tài liệu này (`04_raci_va_kiem_soat_pham_vi.md`)** – Phân quyền trách nhiệm RACI và quy trình kiểm soát thay đổi.
 
 Mọi điều chỉnh liên quan đến tính năng, kiến trúc, công nghệ hoặc thiết bị phần cứng làm thay đổi các tài liệu trên đều phải đi qua quy trình kiểm soát thay đổi ở Mục 3.3.
@@ -121,7 +105,7 @@ Mọi điều chỉnh liên quan đến tính năng, kiến trúc, công nghệ 
 2. **Tuân thủ nghiêm ngặt thứ tự ưu tiên MoSCoW:**
    - **Must-have (Bắt buộc):** Phải hoàn thành 100% và kiểm thử E2E ổn định trước khi chuyển sang các hạng mục mở rộng (Enrollment mặt + vân tay, điểm danh xác thực kép Kiosk, RBAC/JWT, quản lý danh mục, mở/đóng phiên, điểm danh bù, xuất báo cáo).
    - **Should-have (Nên có):** Liveness Detection cơ bản, cập nhật Real-time, đo FAR/FRR chỉ thực hiện sau khi luồng Must-have đã chạy thông suốt.
-   - **Could-have (Có thể có):** Chức năng sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến (`T4.8`) chỉ triển khai nếu quỹ thời gian trước GĐ 5 còn dư và không ảnh hưởng tiến độ kiểm thử.
+   - **Could-have (Có thể có):** Chức năng sinh viên gửi đơn xin nghỉ / phản hồi sai sót trực tuyến (`1.3.6`) chỉ triển khai nếu quỹ thời gian trước GĐ 4 còn dư và không ảnh hưởng tiến độ kiểm thử.
 
 ### 3.3. Quy trình kiểm soát thay đổi phạm vi (Scope Change Control)
 
@@ -161,10 +145,10 @@ flowchart LR
 
 ---
 
-## 5. Mẫu Nhật Ký Kiểm Soát Thay Đổi Phạm Vi (Change Log)
+## 5. Nhật Ký Kiểm Soát Thay Đổi Phạm Vi (Change Log)
 
-Trong quá trình thực hiện dự án, mọi yêu cầu thay đổi đã được xem xét sẽ được ghi nhận theo mẫu bảng sau (lưu cập nhật tại mục này hoặc trong `docs/03_giam_sat_rui_ro/`):
+Trong quá trình thực hiện dự án, mọi yêu cầu thay đổi đã được xem xét sẽ được ghi nhận theo bảng sau (đồng bộ với các Issue gắn nhãn `type:change-request` trên GitHub):
 
 | Mã CR | Ngày đề xuất | Người đề xuất | Mô tả thay đổi đề xuất | Phân tích tác động (Phạm vi / Tiến độ / Rủi ro) | Quyết định | Người duyệt | Trạng thái |
 | :---: | :---: | :--- | :--- | :--- | :---: | :--- | :---: |
-| *CR-00* | *Ví dụ: 15/12/2026* | *Dev 2* | *Chuyển từ module vân tay UART AS608 sang đầu đọc USB thương mại có SDK sẵn* | *Không đổi In-scope Kiosk; giảm rủi ro kết nối COM; cần cập nhật driver & Test Case vân tay* | *Chấp thuận (Mẫu)* | *PM (tham vấn BA)* | *Mẫu tham khảo* |
+| **CR-01** | `12/12/2026` | Dev 1 (`@Hle272`) | Tích hợp đồng bộ dữ liệu hai chiều trực tiếp qua API với hệ thống quản lý đào tạo/tín chỉ nhà trường (Issue [`#17`](https://github.com/nguyengiatang/project-qldacnttt/issues/17)) | Vi phạm ranh giới `Out-of-scope / Won't-have` (`R-07`), không có quyền API nhà trường, phát sinh `40–55 h` gây quá tải Dev 1/QA và trễ hạn `2027-01-24` | **Từ chối** (`Out-of-scope`) | PM (`@nguyengiatang`, tham vấn BA) | **Closed as not planned** |
