@@ -16,8 +16,8 @@
 
 | Hạng mục | Đường dẫn trực tiếp (URL) | Quyền truy cập & Mô tả |
 | :--- | :--- | :--- |
-| **GitHub Project (Public)** | https://github.com/users/nguyengiatang/projects/5 | **Public** *(Chế độ công khai, có biểu tượng toàn cầu)* — Tên Project: **`Quản lý nhiệm vụ`** |
-| **Tab Issues của kho Fork** | https://github.com/nguyengiatang/project-qldacnttt/issues | Kho Fork nhóm `nhom03-66httt1` — Hiện có `14 Open` + `2 Closed` (`#15`, `#16`) |
+| **GitHub Project (Public)** | https://github.com/users/nguyengiatang/projects/5 | **Public** *(Chế độ công khai, có biểu tượng toàn cầu)* — Tên Project: **`[QLDACNTT] nhom3-66httt1 - Quản lý điểm danh sinh viên dựa trên khuôn mặt và vân tay`** *(tên khởi tạo TH2: `Quản lý nhiệm vụ`)* |
+| **Tab Issues của kho Fork** | https://github.com/nguyengiatang/project-qldacnttt/issues | Kho Fork nhóm `nhom03-66httt1` — Snapshot hoàn tất TH2: `12 Open` + `4 Closed` (`#15`, `#16`, `#10`, `#11`) cho 16 gói WBS *(kèm `#17` CR-01 Closed as not planned)* |
 | **Tất cả 16 Issues (Open + Closed)** | https://github.com/nguyengiatang/project-qldacnttt/issues?q=is%3Aissue | Bộ lọc hiển thị trọn vẹn **16/16 Issues (`#1`–`#16`)** khớp 1-1 với WBS Cấp 3 |
 | **Tab Milestones của kho Fork** | https://github.com/nguyengiatang/project-qldacnttt/milestones | Quản lý **4 Milestones** tương ứng 4 giai đoạn triển khai (`GĐ 1`–`GĐ 4`) |
 | **Tab Labels của kho Fork** | https://github.com/nguyengiatang/project-qldacnttt/labels | Quản lý **11 Labels chuẩn** (3 nhóm: `type:*`, `priority:*`, `blocked`/`out-of-scope`) |
@@ -44,9 +44,12 @@ Toàn bộ **16 Issues (`#1`–`#16`)** đã được gắn đầy đủ vào **
 | STT | Tên Milestone | URL Milestone | Hạn hoàn thành (Due Date) | Mô tả phạm vi & đầu ra chính | Các Issues gắn kèm | Tiến độ hiện tại |
 | :-: | :--- | :---: | :---: | :--- | :--- | :---: |
 | **1** | **GĐ 1: Khởi tạo & xác lập phạm vi** | [`/milestone/1`](https://github.com/nguyengiatang/project-qldacnttt/milestone/1) | **`2026-12-10`** | Nhánh WBS `1.1` (`1.1.1`–`1.1.3`): Khởi tạo hồ sơ dự án, chốt Scope Baseline, WBS/RACI/Rủi ro, thiết lập Local Dev và phần cứng Kiosk (`43.0 h`). | `#15` *(Closed)*, `#16` *(Closed)*, `#12` *(Open)* | `2 closed / 1 open` (**66%**) |
-| **2** | **GĐ 2: Thiết kế kiến trúc, CSDL & giao diện** | [`/milestone/2`](https://github.com/nguyengiatang/project-qldacnttt/milestone/2) | **`2026-12-20`** | Nhánh WBS `1.2` (`1.2.1`–`1.2.4`): Thiết kế kiến trúc Client–Server + Edge, đặc tả RESTful API, CSDL MySQL/PostgreSQL và Wireframe/UI cho 4 phân hệ (`57.0 h`). | `#13`, `#14`, `#10`, `#11` | `0 closed / 4 open` (`0%`) |
+| **2** | **GĐ 2: Thiết kế kiến trúc, CSDL & giao diện** | [`/milestone/2`](https://github.com/nguyengiatang/project-qldacnttt/milestone/2) | **`2026-12-20`** | Nhánh WBS `1.2` (`1.2.1`–`1.2.4`): Thiết kế kiến trúc Client–Server + Edge, đặc tả RESTful API, CSDL MySQL/PostgreSQL và Wireframe/UI cho 4 phân hệ (`57.0 h`). | `#13`, `#14`, `#10` *(Closed)*, `#11` *(Closed)* | `2 closed / 2 open` (**50%**) |
 | **3** | **GĐ 3: Xây dựng Core AI, phần cứng & MVP** | [`/milestone/3`](https://github.com/nguyengiatang/project-qldacnttt/milestone/3) | **`2027-01-10`** | Nhánh WBS `1.3` (`1.3.1`–`1.3.6`): Backend JWT/RBAC, AI nhận dạng khuôn mặt, cảm biến vân tay AS608/R307, Web Portal, Kiosk xác thực kép & 2 gói mở rộng (`154.0 h`). | `#1`, `#2`, `#3`, `#4`, `#5`, `#6` | `0 closed / 6 open` (`0%`) |
 | **4** | **GĐ 4: Kiểm thử, triển khai & bàn giao** | [`/milestone/4`](https://github.com/nguyengiatang/project-qldacnttt/milestone/4) | **`2027-01-24`** | Nhánh WBS `1.4` (`1.4.1`–`1.4.3`): Kiểm thử chức năng/API/sinh trắc, tích hợp E2E, triển khai VPS/HTTPS, hoàn thiện báo cáo, Slide, Video Demo & PR nộp bài (`72.0 h`). | `#7`, `#8`, `#9` | `0 closed / 3 open` (`0%`) |
+
+> [!NOTE]
+> Bảng trên ghi nhận trạng thái khởi tạo tại **Bài thực hành 02**. Các mốc `Due Date` Milestone và nhãn phân loại sau đó đã được cập nhật đồng bộ theo **Schedule Baseline (CPM)** tại Bài thực hành 04 (`M1: 2026-12-12`, `M2: 2026-12-23`, `M3: 2027-01-13`, `M4: 2027-01-22`, bổ sung nhãn `critical-path`) và bổ sung `M_FINAL` (`2027-01-12`) cùng 3 nhãn cuối kỳ (`final-project`, `risk:high`, `quality-gate`) ở Đồ án cuối kỳ.
 
 ---
 

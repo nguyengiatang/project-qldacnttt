@@ -9,7 +9,7 @@
   - [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md) (RBS, Skill Matrix, Available Hours `480.0`h, Hạ tầng & Phân công)
   - `03_wbs_phan_ra_cong_viec.md` (16 gói WBS cấp 3: `1.1.1` – `1.4.3`)
   - `04_raci_va_kiem_soat_pham_vi.md` (Ma trận RACI)
-  - GitHub Project [`Quản lý nhiệm vụ`](https://github.com/users/nguyengiatang/projects/5) & [`Issues #1–#16`](https://github.com/nguyengiatang/project-qldacnttt/issues?q=is%3Aissue)
+  - GitHub Project [`[QLDACNTT] nhom3-66httt1`](https://github.com/users/nguyengiatang/projects/5) & [`Issues #1–#16`](https://github.com/nguyengiatang/project-qldacnttt/issues?q=is%3Aissue)
 
 ---
 

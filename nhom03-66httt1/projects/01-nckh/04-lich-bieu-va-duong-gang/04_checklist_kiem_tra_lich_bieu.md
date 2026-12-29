@@ -1,6 +1,6 @@
 # 4. Checklist Kiểm Tra Lịch Biểu Và Đường Găng
 
-- **Người thực hiện:** Ngọ Thị Thu Hà (`2451160770` – Thành viên 3 / QA)
+- **Người thực hiện:** Ngọ Thị Thu Hà (`2451160770` – Thành viên 5 / QA)
 - **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
 - **Đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
@@ -38,8 +38,8 @@
 **Ghi chú làm tròn số liệu (không ảnh hưởng kết luận):**
 1. **`σ²_CP` (Bước 5):** cộng các dòng đã làm tròn ra `12.56`, giá trị chính xác `≈ 12.60`, file 02 ghi `12.58`; `σ_CP ≈ 3.55` không đổi.
 2. **`P(X ≤ T)` (Bước 5):** dùng `Z` không làm tròn (`0.5634`) cho `≈ 71.3%`; tra bảng `Z = 0.56` cho `71.23%`. Kết luận "`P < 85%` → cần nén" không đổi.
-3. **Crashing (Bước 6):** mức tải của Hà `64.3% → 76.2%` (+`10 h`) và của Tăng `64.6% → 70.8%` (+`6 h`), tổng `16 h`.
-4. **Sau nén (Bước 6):** `CP1 = 52` ngày, `CP2 = 53` ngày; với `52` ngày thì `P(X ≤ 56) ≈ 87%` (≥ `85%`).
+3. **Crashing (Bước 6):** mức tải của Hà `64.3% → 76.2%` (+`10 h`) và của Tăng `64.6% → 70.8%` (+`6 h`), tổng `16 h` theo Capacity gốc TH3 (`84 h` / `96 h`); nếu tính trên Capacity TH4 đã trừ 2 tuần thi (`77 h` / `88 h`) là `83.1%` và `77.3%` — cả hai cách đều giữ an toàn dưới ngưỡng `85%`.
+4. **Sau nén (Bước 6):** từ kịch bản trễ `61` ngày, nén về `CP1 = 52` ngày ($P(X \le 56) \approx 87.0\% \ge 85\%$) và `CP2 = 53` ngày ($P(X \le 56) \approx 80.1\%$); nếu giữ nhịp Baseline không bị trễ và áp dụng giải pháp nén, tổng thời lượng đạt `50–51` ngày ($P(X \le 56) \ge 92\% \ge 85\%$).
 
 ## 3. Bảng Danh Sách Commit Cá Nhân (S14)
 

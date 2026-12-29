@@ -7,12 +7,12 @@
 - **Nhiệm vụ:** Bài thực hành 04 – Lịch biểu và đường găng (`04-lich-bieu-va-duong-gang`) — Tổng hợp **Bước 1** và **Bước 2**
 - **Kho Fork (URL):** https://github.com/nguyengiatang/project-qldacnttt
 - **Nhánh làm bài:** `nhom03-66httt1`
-- **GitHub Project (URL):** https://github.com/users/nguyengiatang/projects/5 (`Quản lý nhiệm vụ`)
+- **GitHub Project (URL):** https://github.com/users/nguyengiatang/projects/5 (`[QLDACNTT] nhom3-66httt1 - Quản lý điểm danh sinh viên dựa trên khuôn mặt và vân tay`)
 - **Ngày bắt đầu dự án (Ngày 0):** `2026-11-30` (Thứ Hai, Tuần 1)
 - **Hạn chót mục tiêu ($T_{\text{mục tiêu}}$):** `2027-01-24` (Chủ Nhật, hết Tuần 8 — **Tổng số ngày lịch: `56` ngày**)
 - **Tài liệu đối chiếu đầu vào từ TH1–TH3:**
   - TH1: [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md) (16 gói WBS Cấp 3: `1.1.1` – `1.4.3`, 100% In-Scope)
-  - TH2: [02_bang_anh_xa_wbs_issues.md](../02-github-projects/02_bang_anh_xa_wbs_issues.md) & [H2_anh_xa_pham_vi_github_projects.md](../../../docs/02_ke_hoach/H2_anh_xa_pham_vi_github_projects.md) (16 GitHub Issues `#1`–`#16` khớp 1–1 WBS Cấp 3)
+  - TH2: [02_bang_anh_xa_wbs_issues.md](../02-github-projects/02_bang_anh_xa_wbs_issues.md) (16 GitHub Issues `#1`–`#16` khớp 1–1 WBS Cấp 3)
   - TH3: [01_co_cau_va_nang_luc_nguon_luc.md](../03-uoc-luong-nguon-luc/01_co_cau_va_nang_luc_nguon_luc.md) (`Available Hours`, `Focus Factor = 0.75`, lịch thi)
   - TH3: [02_bang_uoc_luong_pert_wbs.md](../03-uoc-luong-nguon-luc/02_bang_uoc_luong_pert_wbs.md) (Effort kỳ vọng $E$ và độ lệch chuẩn $\sigma_E$, tổng `326.00 h`)
   - TH3: [03_danh_gia_va_can_bang_nguon_luc.md](../03-uoc-luong-nguon-luc/03_danh_gia_va_can_bang_nguon_luc.md) (Phân công sau cân bằng tải `64.3%–75.5%` và khung 8 tuần)
@@ -75,7 +75,7 @@ Dự án triển khai trong khung thời gian **8 tuần (`56` ngày lịch)** t
 
 ### 1.3. Phiếu quy đổi Effort → Duration cho 100% gói WBS Cấp 3 (`16/16` gói In-Scope)
 
-> **Lưu ý về cột `Phụ trách (R)` và `Quỹ giờ/tuần (h/w)`:** Thành viên khớp 100% với cột `Assignees` sau cân bằng tải ở TH3 (`03_danh_gia_va_can_bang_nguon_luc.md` Mục `4.5`) và `H2_anh_xa_pham_vi_github_projects.md`. Con số trong ngoặc là **giờ khả dụng/tuần phân bổ trực tiếp cho gói đó** (không vượt định mức `Focus Factor = 0.75` ở tuần thường và `0.50` ở tuần thi); tổng chính là cột `Quỹ giờ/tuần (h/w)`. Cột `σ_E` và `σ_D` được trích xuất sẵn để chuyển trực tiếp sang Bước 5 (`02_mang_cong_viec_va_duong_gang_cpm.md`).
+> **Lưu ý về cột `Phụ trách (R)` và `Quỹ giờ/tuần (h/w)`:** Thành viên khớp 100% với cột `Assignees` sau cân bằng tải ở TH3 (`03_danh_gia_va_can_bang_nguon_luc.md` Mục `4.5`) và `02_bang_anh_xa_wbs_issues.md`. Con số trong ngoặc là **giờ khả dụng/tuần phân bổ trực tiếp cho gói đó** (không vượt định mức `Focus Factor = 0.75` ở tuần thường và `0.50` ở tuần thi); tổng chính là cột `Quỹ giờ/tuần (h/w)`. Cột `σ_E` và `σ_D` được trích xuất sẵn để chuyển trực tiếp sang Bước 5 (`02_mang_cong_viec_va_duong_gang_cpm.md`).
 
 | Mã WBS | Issue # | Tên gói công việc (WBS Cấp 3) | Phụ trách (R) & Phân bổ giờ/tuần (`h/w`) | Effort `E` (h) | Quỹ giờ/tuần `Q` (`h/w`) | `D_tuần` (tuần) | Trùng thi? | **`D` (ngày)** | `σ_E` (h) | `σ_D` (ngày) |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -95,7 +95,7 @@ Dự án triển khai trong khung thời gian **8 tuần (`56` ngày lịch)** t
 | **`1.4.1`** | `#7` | Xây dựng Test Plan/Test Case, kiểm thử chức năng/API/UI/nhận diện sinh trắc và sửa lỗi | Hà (`9.50`), Hiển (`5.00`), Thiện (`5.00`) | 27.00 | 19.50 | 1.38 | Không | **10** | 3.67 | 1.32 |
 | **`1.4.2`** | `#8` | Kiểm thử tích hợp End-to-End và triển khai hệ thống lên môi trường chạy thử/VPS/Cloud | Thiện (`6.50`), Hiển (`6.50`), Tăng (`5.00`), Hà (`4.50`) | 21.00 | 22.50 | 0.93 | **Có (Tuần 8)** | **7** | 3.00 | 0.93 |
 | **`1.4.3`** | `#9` | Hoàn thiện hướng dẫn cài đặt/chạy Demo, báo cáo tổng kết, Slide bảo vệ, Video Demo và PR nộp bài | Tăng (`8.00`), Đông (`7.00`), Hà (`5.50`), Thiện (`4.00`) | 24.00 | 24.50 | 0.98 | **Có (Tuần 8)** | **7** | 2.00 | 0.57 |
-| **Tổng** | **16 gói** | **100% gói WBS Cấp 3 In-Scope (loại trừ 100% Out-of-Scope)** | **5 thành viên (khớp `H2` & TH3)** | **`326.00`** | — | — | **6 gói chạm tuần thi** | **`143` (tổng cộng dồn)** | — | — |
+| **Tổng** | **16 gói** | **100% gói WBS Cấp 3 In-Scope (loại trừ 100% Out-of-Scope)** | **5 thành viên (khớp `02_bang_anh_xa` & TH3)** | **`326.00`** | — | — | **6 gói chạm tuần thi** | **`143` (tổng cộng dồn)** | — | — |
 
 #### Đối chiếu kiểm chứng toán học quy đổi (không sai lệch làm tròn)
 - Mọi dòng đều thỏa đồng nhất **`⌈(E / Q) × 7⌉ = ⌈round(E / Q, 2) × 7⌉`** (không phát sinh chênh lệch làm tròn giữa bước trung gian và kết quả ngày lịch).

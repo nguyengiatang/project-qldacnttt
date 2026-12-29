@@ -10,7 +10,7 @@
   - [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md) *(PERT 16 gói WBS `326.00 h` + Dự phòng `48.90 h`, Tài nguyên phi nhân sự & Dự toán `41.733.500 VNĐ`)*
   - [03_danh_gia_va_can_bang_nguon_luc.md](./03_danh_gia_va_can_bang_nguon_luc.md) *(Đánh giá khả thi hạ tầng/ngân sách & phân bổ tải sau cân bằng)*
   - [02_tuyen_bo_pham_vi.md](../01-pham-vi-du-an/02_tuyen_bo_pham_vi.md) *(Phạm vi In-Scope / Out-of-Scope & Yêu cầu triển khai)*
-  - [01_so_dang_ky_rui_ro.md](../../../docs/03_giam_sat_rui_ro/01_so_dang_ky_rui_ro.md) *(Các rủi ro kỹ thuật, phần cứng, hạ tầng & chi phí `R-01`–`R-12`)*
+  - [02_chi_phi_evm_va_rui_ro.md](../05-do-an-cuoi-ky/02_chi_phi_evm_va_rui_ro.md) *(Sổ đăng ký rủi ro kỹ thuật, phần cứng, hạ tầng & chi phí `R-01`–`R-12`)*
 
 ---
 
@@ -271,7 +271,7 @@ flowchart LR
 
 - **Cơ sở chọn tỷ lệ dự phòng `15%`:** Nằm ở mức trung tâm trong ngưỡng chuẩn quản lý dự án CNTT (`10%–20%`, đáp ứng tiêu chí `C08`), phản ánh hợp lý độ bất định của dự án sinh trắc học đa phương thức ($\sigma_{\text{tổng}} = 11.25$ h, có **10/16 gói WBS** mang cảnh báo rủi ro ở File `02`).
 - **Tách bạch hai quỹ dự phòng:**
-  1. **Quỹ dự phòng trực tiếp (`157.500 VNĐ` – tiền mặt):** Gắn trực tiếp với các rủi ro trong [01_so_dang_ky_rui_ro.md](../../../docs/03_giam_sat_rui_ro/01_so_dang_ky_rui_ro.md):
+  1. **Quỹ dự phòng trực tiếp (`157.500 VNĐ` – tiền mặt):** Gắn trực tiếp với các rủi ro trong Sổ đăng ký rủi ro ([02_chi_phi_evm_va_rui_ro.md](../05-do-an-cuoi-ky/02_chi_phi_evm_va_rui_ro.md)):
      - *Rủi ro `R-12` (Hư hỏng phần cứng đột xuất):* Mua bổ sung/thay thế mạch USB-TTL, cáp nối hoặc mượn/thuê cảm biến dự phòng.
      - *Rủi ro `R-06` (Lỗi HTTPS/CORS hoặc quá tải VPS):* Nâng cấp tạm thời gói VPS/băng thông hoặc dịch vụ tunnel trong tuần bảo vệ.
      - *Rủi ro `R-01` (Thiếu sáng phòng học):* Mua phụ kiện hỗ trợ cố định góc Camera hoặc đèn LED mini trợ sáng tại trạm Kiosk.

@@ -1,16 +1,15 @@
 # 3. Đánh Giá Và Cân Bằng Nguồn Lực
 
-- **Người thực hiện:** Ngọ Thị Thu Hà (`2451160770` – Thành viên 3 / QA)
+- **Người thực hiện:** Ngọ Thị Thu Hà (`2451160770` – Thành viên 5 / QA)
 - **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
 - **Đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
 - **Nhiệm vụ:** Nhiệm vụ 03 – Ước lượng và đánh giá nguồn lực (`03-uoc-luong-nguon-luc`)
 - **Tài liệu đối chiếu đồng bộ:**
-  - [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md) 
-  - [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md) 
-  - [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md) 
+  - [01_co_cau_va_nang_luc_nguon_luc.md](./01_co_cau_va_nang_luc_nguon_luc.md)
+  - [02_bang_uoc_luong_pert_wbs.md](./02_bang_uoc_luong_pert_wbs.md)
   - [03_wbs_phan_ra_cong_viec.md](../01-pham-vi-du-an/03_wbs_phan_ra_cong_viec.md), [04_raci_va_kiem_soat_pham_vi.md](../01-pham-vi-du-an/04_raci_va_kiem_soat_pham_vi.md)
-  - [H2_anh_xa_pham_vi_github_projects.md](../../../docs/02_ke_hoach/H2_anh_xa_pham_vi_github_projects.md), [01_so_dang_ky_rui_ro.md](../../../docs/03_giam_sat_rui_ro/01_so_dang_ky_rui_ro.md), [03_bao_cao_giam_sat_tien_do.md](../../../docs/03_giam_sat_rui_ro/03_bao_cao_giam_sat_tien_do.md)
+  - [02_bang_anh_xa_wbs_issues.md](../02-github-projects/02_bang_anh_xa_wbs_issues.md), [03_phan_cong_va_can_bang_tai.md](../02-github-projects/03_phan_cong_va_can_bang_tai.md), [02_chi_phi_evm_va_rui_ro.md](../05-do-an-cuoi-ky/02_chi_phi_evm_va_rui_ro.md)
 
 ---
 
@@ -247,7 +246,7 @@ Hà (QA)         | █████████░░░░░░░░░░░ 
 
 ### 4.5. Bảng đồng bộ `Estimate` (PERT) và `Start Date` / `Target Date` lên GitHub Projects
 
-Bảng dưới đây dùng để cập nhật đồng bộ trường `Assignees`, `Estimate` (theo `E` của File `02`) và `Start Date` / `Target Date` (sau Resource Leveling trên khung 8 tuần) cho 16 GitHub Issues trên Board **`Quản lý nhiệm vụ`** (`https://github.com/users/nguyengiatang/projects/5`):
+Bảng dưới đây dùng để cập nhật đồng bộ trường `Assignees`, `Estimate` (theo `E` của File `02`) và `Start Date` / `Target Date` (sau Resource Leveling trên khung 8 tuần) cho 16 GitHub Issues trên Board **`[QLDACNTT] nhom3-66httt1 - Quản lý điểm danh sinh viên dựa trên khuôn mặt và vân tay`** (`https://github.com/users/nguyengiatang/projects/5`):
 
 | Issue | Mã WBS | Đầu việc tóm tắt | Assignees sau cân bằng | Estimate (`E`) | Start Date | Target Date | Ghi chú đồng bộ & Trạng thái (`2026-12-09`) |
 | :---: | :---: | :--- | :--- | :---: | :---: | :---: | :--- |

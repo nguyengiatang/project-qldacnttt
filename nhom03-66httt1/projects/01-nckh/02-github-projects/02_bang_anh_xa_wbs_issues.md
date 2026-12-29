@@ -3,7 +3,7 @@
 - **Nhóm thực hiện:** `nhom03-66httt1` — **Lớp học phần:** `66HTTT1`
 - **Đề tài NCKH:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay
 - **Giảng viên hướng dẫn:** Đỗ Oanh Cường
-- **GitHub Project Board (Public):** https://github.com/users/nguyengiatang/projects/5 (`Quản lý nhiệm vụ` — `View 1 - Table`, `View 2 - Board`, `View 3 - Roadmap`)
+- **GitHub Project Board (Public):** https://github.com/users/nguyengiatang/projects/5 (`[QLDACNTT] nhom3-66httt1 - Quản lý điểm danh sinh viên dựa trên khuôn mặt và vân tay` — `View 1 - Table`, `View 2 - Board`, `View 3 - Roadmap`)
 - **Tab Issues kho Fork:** https://github.com/nguyengiatang/project-qldacnttt/issues?q=is%3Aissue
 - **Tài liệu đối chiếu:**
   - [01_cau_hinh_github_project.md](./01_cau_hinh_github_project.md)

@@ -3,7 +3,7 @@
 **Nhóm thực hiện:** `nhom03-66httt1`  
 **Lớp học phần:** Quản Lý Dự Án Công Nghệ Thông Tin (`66HTTT1`)  
 **Tên đề tài:** Hệ thống quản lý điểm danh sinh viên bằng khuôn mặt và vân tay  
-**Tài liệu đối chiếu:** `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md`
+**Tài liệu đối chiếu:** `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `04_raci_va_kiem_soat_pham_vi.md`
 
 ---
 
@@ -57,8 +57,8 @@ Phạm vi WBS bao gồm toàn bộ các đầu việc thuộc 3 nhánh chính tr
 
 | Mã | Tên gói công việc | Mô tả chi tiết | Đầu ra dự kiến (Deliverable) |
 | :--- | :--- | :--- | :--- |
-| **1.1.1** | Lập hồ sơ khởi tạo, tuyên bố phạm vi, phân tích nghiệp vụ và chốt baseline | Xây dựng tôn chỉ dự án, phân tích thực trạng/mục tiêu, xác định phạm vi In-scope/Out-of-scope, phân loại MoSCoW và đặc tả yêu cầu nghiệp vụ ban đầu (`T1.1`, `T1.2`). | `project_charter.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md` |
-| **1.1.2** | Lập WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro | Phân rã WBS 3 cấp và từ điển WBS, lập kế hoạch tiến độ các giai đoạn (`T1.1`–`T6.2`), phân công RACI, ước lượng chi phí và quản lý rủi ro (`T1.1`, `T1.3`, `T1.4`). | `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, tài liệu kế hoạch/chi phí/rủi ro tại `docs/02_ke_hoach/`, `docs/03_giam_sat_rui_ro/` |
+| **1.1.1** | Lập hồ sơ khởi tạo, tuyên bố phạm vi, phân tích nghiệp vụ và chốt baseline | Xây dựng tôn chỉ dự án, phân tích thực trạng/mục tiêu, xác định phạm vi In-scope/Out-of-scope, phân loại MoSCoW và đặc tả yêu cầu nghiệp vụ ban đầu (`T1.1`, `T1.2`). | `danhsachnhom.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md` |
+| **1.1.2** | Lập WBS, kế hoạch tiến độ, ma trận RACI, ước lượng chi phí và sổ đăng ký rủi ro | Phân rã WBS 3 cấp và từ điển WBS, lập kế hoạch tiến độ các giai đoạn (`T1.1`–`T6.2`), phân công RACI, ước lượng chi phí và quản lý rủi ro (`T1.1`, `T1.3`, `T1.4`). | `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, hồ sơ kế hoạch, ước lượng chi phí & rủi ro tại `projects/01-nckh/02..05` |
 | **1.1.3** | Thiết lập môi trường Local Dev và chuẩn bị thiết bị phần cứng | Thiết lập môi trường lập trình cục bộ (Python/Node.js, MySQL/PostgreSQL, Git), kiểm tra kết nối Webcam HD, module cảm biến vân tay (AS608/R307 hoặc ZKTeco/DigitalPersona) và thiết bị Edge. | Môi trường Local Dev hoạt động & danh sách/biên bản kiểm tra kết nối phần cứng cơ bản |
 | **1.2.1** | Thiết kế kiến trúc Client–Server + Edge và đặc tả RESTful API, JWT/RBAC, chuẩn mã hóa sinh trắc | Thiết kế luồng giao tiếp giữa trạm Kiosk (Edge) và Server trung tâm, đặc tả các nhóm RESTful API, cơ chế cấp/xác thực JWT, phân quyền RBAC và quy chuẩn mã hóa vector khuôn mặt/mẫu vân tay (`T2.1`, `T2.4`). | Tài liệu kiến trúc hệ thống, đặc tả RESTful API & chuẩn bảo mật/mã hóa |
 | **1.2.2** | Thiết kế CSDL quan hệ (MySQL / PostgreSQL) | Thiết kế lược đồ thực thể – quan hệ cho các bảng `Users`, `Students`, `Lecturers`, `Courses`, `Classes`, `Schedules`, `AttendanceSessions`, `AttendanceRecords`, `KioskDevices`, `Biometrics` và viết script SQL (`T2.2`). | Sơ đồ ERD, mô tả cấu trúc bảng & script khởi tạo CSDL tại `src/database/` |
@@ -80,7 +80,7 @@ Phạm vi WBS bao gồm toàn bộ các đầu việc thuộc 3 nhánh chính tr
 
 | Mã WBS | Đầu ra chính (Deliverable) | Nhóm phạm vi liên quan (`02_tuyen_bo_pham_vi.md`) | Mã MoSCoW (`02_tuyen_bo_pham_vi.md`) | Trạng thái bắt buộc / Tùy chọn |
 | :---: | :--- | :--- | :---: | :--- |
-| **1.1.1** | `project_charter.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md`, `pham_vi_va_dau_viec.md` | Khởi tạo dự án & Quản lý phạm vi (`In-scope` / `Out-of-scope`) | **Must-have (M)** | Bắt buộc |
+| **1.1.1** | `danhsachnhom.md`, `01_tong_quan_va_muc_tieu.md`, `02_tuyen_bo_pham_vi.md` | Khởi tạo dự án & Quản lý phạm vi (`In-scope` / `Out-of-scope`) | **Must-have (M)** | Bắt buộc |
 | **1.1.2** | `03_wbs_phan_ra_cong_viec.md`, `04_raci_va_kiem_soat_pham_vi.md`, tài liệu kế hoạch/chi phí/rủi ro | Quản lý phạm vi, tiến độ, nguồn lực & rủi ro | **Must-have (M)** | Bắt buộc |
 | **1.1.3** | Môi trường Local Dev & biên bản kết nối phần cứng cơ bản | Nhánh 2 (Local Dev) & Nhánh 1 (Phần cứng: Webcam, Vân tay, Edge) | **Must-have (M)** | Bắt buộc |
 | **1.2.1** | Tài liệu kiến trúc Client–Server + Edge, đặc tả RESTful API, JWT/RBAC & mã hóa sinh trắc | Nhánh 1 (API, Bảo mật) & Nhánh 2 (Client–Server + Edge) | **Must-have (M)** | Bắt buộc |
